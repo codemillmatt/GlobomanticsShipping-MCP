@@ -1,6 +1,6 @@
 # Globomantics Shipping
 
-Globomantics Shipping is a small shipping app used in the Pluralsight course **Advanced GitHub Copilot**. It books parcels with several delivery providers and shows where each one is.
+Globomantics Shipping is a small shipping app used in the Pluralsight course **GitHub Copilot in Practice**. It books parcels with several delivery providers and shows where each one is.
 
 Every provider speaks its own language. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own statuses through a small adapter per provider. All three providers, including Havsgren Lines, are fully set up. Their codes come from the provider catalog in `docs/providers/`.
 
