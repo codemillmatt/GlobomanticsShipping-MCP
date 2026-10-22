@@ -1,0 +1,38 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"] as string ?? "";
+    var onProviders = currentPage == "/Providers";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | Globomantics Shipping</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="~/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" asp-page="/Index">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="7" fill="#FF1675" />
+                    <path d="M8 12.5 16 8l8 4.5v9L16 26l-8-4.5z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M8 12.5 16 17l8-4.5M16 17v9" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" />
+                </svg>
+                Globomantics Shipping
+            </a>
+            <nav class="nav" aria-label="Main">
+                <a asp-page="/Index" aria-current="@(onProviders ? null : "page")">Shipments</a>
+                <a asp-page="/Providers" aria-current="@(onProviders ? "page" : null)">Providers</a>
+            </nav>
+            <a class="button button-primary" asp-page="/Shipments/New">Book shipment</a>
+        </div>
+    </header>
+
+    <main class="page">
+        @RenderBody()
+    </main>
+</body>
+</html>
