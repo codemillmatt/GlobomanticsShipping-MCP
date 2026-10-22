@@ -18,7 +18,7 @@ public class ShipmentStoreTests
     {
         var highest = _store.All().Max(s => s.Reference);
 
-        var shipment = _store.Book("swiftline", "SWL-ND", new("Karin Holm", "Storgatan 1", "111 22", "Stockholm"), 1.5m);
+        var shipment = _store.Book("swiftline", "GC-ND", new("Karin Holm", "Storgatan 1", "111 22", "Stockholm"), 1.5m);
 
         Assert.True(string.CompareOrdinal(shipment.Reference, highest) > 0);
         Assert.Same(shipment, _store.Find(shipment.Reference));

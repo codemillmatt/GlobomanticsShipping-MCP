@@ -9,9 +9,9 @@ public class SwiftlineServiceCodesTests
     private readonly SwiftlineAdapter _adapter = new();
 
     [Theory]
-    [InlineData("SWL-2H", "Two-hour courier", ServiceLevel.SameDay, 0)]
-    [InlineData("SWL-SD", "Same-day courier", ServiceLevel.SameDay, 0)]
-    [InlineData("SWL-ND", "Next-day courier", ServiceLevel.Express, 1)]
+    [InlineData("GC-2H", "Two-hour courier", ServiceLevel.SameDay, 0)]
+    [InlineData("GC-SD", "Same-day courier", ServiceLevel.SameDay, 0)]
+    [InlineData("GC-ND", "Next-day courier", ServiceLevel.Express, 1)]
     public void MapsServiceCode(string code, string name, ServiceLevel level, int transitDays)
     {
         var service = _adapter.FindService(code);
@@ -22,6 +22,6 @@ public class SwiftlineServiceCodesTests
     [Fact]
     public void OffersOnlyTheServicesInTheSpec()
     {
-        Assert.Equal(["SWL-2H", "SWL-SD", "SWL-ND"], _adapter.Services.Select(s => s.Code));
+        Assert.Equal(["GC-2H", "GC-SD", "GC-ND"], _adapter.Services.Select(s => s.Code));
     }
 }

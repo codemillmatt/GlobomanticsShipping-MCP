@@ -35,20 +35,20 @@ internal static class SampleShipments
             (52, "IN_TRANSIT", "Gävle depot"),
             (40, "HELD", "Sundsvall depot")),
 
-        Build(now, "PP-104205", "swiftline", "SWL-2H", new("Oskar Holm", "Linnégatan 22", "413 04", "Gothenburg"), 1.2m,
+        Build(now, "PP-104205", "swiftline", "GC-2H", new("Oskar Holm", "Linnégatan 22", "413 04", "Gothenburg"), 1.2m,
             (3, "CRT", "Gothenburg"),
             (2.6, "PKU", "Gothenburg warehouse"),
             (2.2, "ENR", "Gothenburg"),
             (1.6, "OFD", "Gothenburg"),
             (1.1, "DLV", "Gothenburg")),
 
-        Build(now, "PP-104206", "swiftline", "SWL-SD", new("Hanna Strand", "Viktoriagatan 2", "411 25", "Gothenburg"), 4.2m,
+        Build(now, "PP-104206", "swiftline", "GC-SD", new("Hanna Strand", "Viktoriagatan 2", "411 25", "Gothenburg"), 4.2m,
             (6, "CRT", "Gothenburg"),
             (5, "PKU", "Gothenburg warehouse"),
             (4.5, "ENR", "Gothenburg"),
             (0.5, "OFD", "Gothenburg")),
 
-        Build(now, "PP-104207", "swiftline", "SWL-SD", new("Ingrid Sjöberg", "Kaserntorget 6", "411 18", "Gothenburg"), 0.9m,
+        Build(now, "PP-104207", "swiftline", "GC-SD", new("Ingrid Sjöberg", "Kaserntorget 6", "411 18", "Gothenburg"), 0.9m,
             (30, "CRT", "Gothenburg"),
             (29, "PKU", "Gothenburg warehouse"),
             (27, "OFD", "Gothenburg"),
