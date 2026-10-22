@@ -2,7 +2,7 @@ namespace GlobomanticsShipping.Shipments;
 
 /// <summary>
 /// The shipments Globomantics Shipping starts with. Times are relative to startup so the data always looks current.
-/// The Havsgren Lines shipments were booked during the pilot, before Havsgren Lines was added to Globomantics Shipping.
+/// The Havsgren Lines shipments were booked during the pilot.
 /// </summary>
 internal static class SampleShipments
 {

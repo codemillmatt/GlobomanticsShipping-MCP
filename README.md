@@ -2,7 +2,7 @@
 
 Globomantics Shipping is a small shipping app used in the Pluralsight course **Advanced GitHub Copilot**. It books parcels with several delivery providers and shows where each one is.
 
-Every provider speaks its own language. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own statuses through a small adapter per provider. The team is now onboarding a third provider, Havsgren Lines, and that work is the backlog you'll hand to GitHub Copilot in the course.
+Every provider speaks its own language. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own statuses through a small adapter per provider. All three providers, including Havsgren Lines, are fully set up. Their codes come from the provider catalog in `docs/providers/`.
 
 ## What you need
 
@@ -48,11 +48,12 @@ GlobomanticsShipping/
   Providers/          one folder per delivery provider
     HarborPost/       adapter, service codes, tracking statuses
     Swiftline/
-    HavsgrenLines/    being onboarded, nothing mapped yet
+    HavsgrenLines/
   Shipments/          shipments, statuses, and the in-memory store
   Pages/              the Razor Pages UI
 GlobomanticsShipping.Tests/    tests, mirroring the app's folders
 .github/              Copilot instructions, prompt file, and workflows
+docs/providers/       provider catalog (integration specs)
 setup/                the script that creates the course issues
 ```
 
