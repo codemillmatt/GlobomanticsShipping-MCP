@@ -55,7 +55,7 @@ internal static class SampleShipments
             (26, "ATT", "Gothenburg"),
             (6, "RTS", "Gothenburg warehouse")),
 
-        Build(now, "PP-104208", "havsgren-lines", "FJF-STD", new("Nora Lindqvist", "Sveavägen 64", "113 59", "Stockholm"), 1.8m,
+        Build(now, "PP-104208", "havsgren-lines", "HL-STD", new("Nora Lindqvist", "Sveavägen 64", "113 59", "Stockholm"), 1.8m,
             (52, "MANIFESTED", "Gothenburg"),
             (47, "COLLECTED", "Gothenburg warehouse"),
             (40, "AT_HUB", "Havsgren Lines terminal Jönköping"),
@@ -63,14 +63,14 @@ internal static class SampleShipments
             (14, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (3, "WITH_COURIER", "Stockholm")),
 
-        Build(now, "PP-104209", "havsgren-lines", "FJF-NXT", new("Peter Wallin", "Götgatan 21", "116 46", "Stockholm"), 0.7m,
+        Build(now, "PP-104209", "havsgren-lines", "HL-NXT", new("Peter Wallin", "Götgatan 21", "116 46", "Stockholm"), 0.7m,
             (30, "MANIFESTED", "Gothenburg"),
             (26, "COLLECTED", "Gothenburg warehouse"),
             (20, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (8, "WITH_COURIER", "Stockholm"),
             (6, "DELIVERED_NEIGHBOUR", "Stockholm")),
 
-        Build(now, "PP-104210", "havsgren-lines", "FJF-ECO", new("Yasmin Farah", "Bangårdsgatan 3", "753 20", "Uppsala"), 6.5m,
+        Build(now, "PP-104210", "havsgren-lines", "HL-ECO", new("Yasmin Farah", "Bangårdsgatan 3", "753 20", "Uppsala"), 6.5m,
             (70, "MANIFESTED", "Gothenburg"),
             (66, "COLLECTED", "Gothenburg warehouse"),
             (60, "AT_HUB", "Havsgren Lines terminal Jönköping"),
@@ -78,7 +78,7 @@ internal static class SampleShipments
             (24, "ATTEMPT_FAILED", "Uppsala"),
             (4, "IN_LOCKER", "Uppsala Central parcel locker")),
 
-        Build(now, "PP-104211", "havsgren-lines", "FJF-STD", new("Viktor Åberg", "Davidshallsgatan 8", "211 45", "Malmö"), 2.2m,
+        Build(now, "PP-104211", "havsgren-lines", "HL-STD", new("Viktor Åberg", "Davidshallsgatan 8", "211 45", "Malmö"), 2.2m,
             (20, "MANIFESTED", "Gothenburg"),
             (15, "COLLECTED", "Gothenburg warehouse"),
             (5, "ADDRESS_QUERY", "Havsgren Lines terminal Malmö")),

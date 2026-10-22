@@ -8,9 +8,9 @@ It covers the codes Havsgren Lines sent during the pilot.
 
 | Code | Name | Globomantics Shipping level | Transit days |
 | --- | --- | --- | --- |
-| `FJF-ECO` | Havsgren Economy | Economy | 5 |
-| `FJF-STD` | Havsgren Standard | Standard | 3 |
-| `FJF-NXT` | Havsgren Next Day | Express | 1 |
+| `HL-ECO` | Havsgren Economy | Economy | 5 |
+| `HL-STD` | Havsgren Standard | Standard | 3 |
+| `HL-NXT` | Havsgren Next Day | Express | 1 |
 
 ## Tracking codes
 
