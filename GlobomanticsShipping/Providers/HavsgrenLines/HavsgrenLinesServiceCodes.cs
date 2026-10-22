@@ -4,7 +4,11 @@ namespace GlobomanticsShipping.Providers.HavsgrenLines;
 
 public static class HavsgrenLinesServiceCodes
 {
-    // Havsgren Lines is still being onboarded. Its service codes are defined in the
-    // Havsgren Lines integration spec in the provider catalog.
-    public static IReadOnlyList<ServiceOption> All { get; } = [];
+    // From the Havsgren Lines integration spec: docs/providers/havsgren-lines.md
+    public static IReadOnlyList<ServiceOption> All { get; } =
+    [
+        new("FJF-ECO", "Havsgren Economy", ServiceLevel.Economy, TransitDays: 5),
+        new("FJF-STD", "Havsgren Standard", ServiceLevel.Standard, TransitDays: 3),
+        new("FJF-NXT", "Havsgren Next Day", ServiceLevel.Express, TransitDays: 1),
+    ];
 }
