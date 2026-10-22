@@ -1,6 +1,6 @@
 using GlobomanticsShipping.Providers;
 using GlobomanticsShipping.Providers.HarborPost;
-using GlobomanticsShipping.Providers.FjordFreight;
+using GlobomanticsShipping.Providers.HavsgrenLines;
 using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
 
@@ -11,7 +11,7 @@ public class ShipmentStoreTests
     private static readonly DateTimeOffset Now = new(2026, 10, 9, 12, 0, 0, TimeSpan.Zero);
 
     private readonly ShipmentStore _store = new(new FixedTimeProvider(Now));
-    private readonly ProviderDirectory _providers = new([new HarborPostAdapter(), new SwiftlineAdapter(), new FjordFreightAdapter()]);
+    private readonly ProviderDirectory _providers = new([new HarborPostAdapter(), new SwiftlineAdapter(), new HavsgrenLinesAdapter()]);
 
     [Fact]
     public void BookingGivesTheShipmentTheNextReference()

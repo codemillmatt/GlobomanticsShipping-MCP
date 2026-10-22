@@ -2,7 +2,7 @@ namespace GlobomanticsShipping.Shipments;
 
 /// <summary>
 /// The shipments Globomantics Shipping starts with. Times are relative to startup so the data always looks current.
-/// The Fjord Freight shipments were booked during the pilot, before Fjord Freight was added to Globomantics Shipping.
+/// The Havsgren Lines shipments were booked during the pilot, before Havsgren Lines was added to Globomantics Shipping.
 /// </summary>
 internal static class SampleShipments
 {
@@ -55,33 +55,33 @@ internal static class SampleShipments
             (26, "ATT", "Gothenburg"),
             (6, "RTS", "Gothenburg warehouse")),
 
-        Build(now, "PP-104208", "fjord-freight", "FJF-STD", new("Nora Lindqvist", "Sveavägen 64", "113 59", "Stockholm"), 1.8m,
+        Build(now, "PP-104208", "havsgren-lines", "FJF-STD", new("Nora Lindqvist", "Sveavägen 64", "113 59", "Stockholm"), 1.8m,
             (52, "MANIFESTED", "Gothenburg"),
             (47, "COLLECTED", "Gothenburg warehouse"),
-            (40, "AT_HUB", "Fjord Freight terminal Jönköping"),
+            (40, "AT_HUB", "Havsgren Lines terminal Jönköping"),
             (30, "IN_LINEHAUL", "Jönköping to Stockholm"),
-            (14, "AT_HUB", "Fjord Freight terminal Stockholm"),
+            (14, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (3, "WITH_COURIER", "Stockholm")),
 
-        Build(now, "PP-104209", "fjord-freight", "FJF-NXT", new("Peter Wallin", "Götgatan 21", "116 46", "Stockholm"), 0.7m,
+        Build(now, "PP-104209", "havsgren-lines", "FJF-NXT", new("Peter Wallin", "Götgatan 21", "116 46", "Stockholm"), 0.7m,
             (30, "MANIFESTED", "Gothenburg"),
             (26, "COLLECTED", "Gothenburg warehouse"),
-            (20, "AT_HUB", "Fjord Freight terminal Stockholm"),
+            (20, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (8, "WITH_COURIER", "Stockholm"),
             (6, "DELIVERED_NEIGHBOUR", "Stockholm")),
 
-        Build(now, "PP-104210", "fjord-freight", "FJF-ECO", new("Yasmin Farah", "Bangårdsgatan 3", "753 20", "Uppsala"), 6.5m,
+        Build(now, "PP-104210", "havsgren-lines", "FJF-ECO", new("Yasmin Farah", "Bangårdsgatan 3", "753 20", "Uppsala"), 6.5m,
             (70, "MANIFESTED", "Gothenburg"),
             (66, "COLLECTED", "Gothenburg warehouse"),
-            (60, "AT_HUB", "Fjord Freight terminal Jönköping"),
+            (60, "AT_HUB", "Havsgren Lines terminal Jönköping"),
             (26, "WITH_COURIER", "Uppsala"),
             (24, "ATTEMPT_FAILED", "Uppsala"),
             (4, "IN_LOCKER", "Uppsala Central parcel locker")),
 
-        Build(now, "PP-104211", "fjord-freight", "FJF-STD", new("Viktor Åberg", "Davidshallsgatan 8", "211 45", "Malmö"), 2.2m,
+        Build(now, "PP-104211", "havsgren-lines", "FJF-STD", new("Viktor Åberg", "Davidshallsgatan 8", "211 45", "Malmö"), 2.2m,
             (20, "MANIFESTED", "Gothenburg"),
             (15, "COLLECTED", "Gothenburg warehouse"),
-            (5, "ADDRESS_QUERY", "Fjord Freight terminal Malmö")),
+            (5, "ADDRESS_QUERY", "Havsgren Lines terminal Malmö")),
     ];
 
     private static Shipment Build(

@@ -1,12 +1,12 @@
 [
   {
-    "title": "Add Fjord Freight service codes",
-    "body": "issues/fjord-freight-service-codes.md",
-    "labels": ["provider: fjord-freight", "adapter"]
+    "title": "Add Havsgren Lines service codes",
+    "body": "issues/havsgren-lines-service-codes.md",
+    "labels": ["provider: havsgren-lines", "adapter"]
   },
   {
-    "title": "Map Fjord Freight tracking statuses",
-    "body": "issues/fjord-freight-tracking-statuses.md",
-    "labels": ["provider: fjord-freight", "adapter"]
+    "title": "Map Havsgren Lines tracking statuses",
+    "body": "issues/havsgren-lines-tracking-statuses.md",
+    "labels": ["provider: havsgren-lines", "adapter"]
   }
 ]

@@ -36,7 +36,7 @@ public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Progr
 
     public static IEnumerable<object?[]> Filters =>
         from view in IndexModel.Views
-        from provider in new[] { null, "harbor-post", "swiftline", "fjord-freight" }
+        from provider in new[] { null, "harbor-post", "swiftline", "havsgren-lines" }
         select new object?[] { view.Key, provider };
 
     [Theory]

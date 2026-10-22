@@ -1,6 +1,6 @@
 using GlobomanticsShipping.Providers;
 using GlobomanticsShipping.Providers.HarborPost;
-using GlobomanticsShipping.Providers.FjordFreight;
+using GlobomanticsShipping.Providers.HavsgrenLines;
 using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
 
@@ -11,7 +11,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddSingleton<IProviderAdapter, HarborPostAdapter>();
 builder.Services.AddSingleton<IProviderAdapter, SwiftlineAdapter>();
-builder.Services.AddSingleton<IProviderAdapter, FjordFreightAdapter>();
+builder.Services.AddSingleton<IProviderAdapter, HavsgrenLinesAdapter>();
 builder.Services.AddSingleton<ProviderDirectory>();
 builder.Services.AddSingleton<ShipmentStore>();
 

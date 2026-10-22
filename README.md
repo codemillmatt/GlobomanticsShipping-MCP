@@ -2,7 +2,7 @@
 
 Globomantics Shipping is a small shipping app used in the Pluralsight course **Advanced GitHub Copilot**. It books parcels with several delivery providers and shows where each one is.
 
-Every provider speaks its own language. Harbor Post says `OUT_FOR_DELIVERY`, Swiftline Courier says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own statuses through a small adapter per provider. The team is now onboarding a third provider, Fjord Freight, and that work is the backlog you'll hand to GitHub Copilot in the course.
+Every provider speaks its own language. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own statuses through a small adapter per provider. The team is now onboarding a third provider, Havsgren Lines, and that work is the backlog you'll hand to GitHub Copilot in the course.
 
 ## What you need
 
@@ -39,7 +39,7 @@ dotnet test
 
    On macOS or Linux you can use `./setup/create-issues.sh` instead (it needs `jq`).
 
-The script adds two issues, **Add Fjord Freight service codes** and **Map Fjord Freight tracking statuses**, plus a couple of labels. It turns on issues if your copy has them switched off, and you can run it again safely: issues that already exist are skipped.
+The script adds two issues, **Add Havsgren Lines service codes** and **Map Havsgren Lines tracking statuses**, plus a couple of labels. It turns on issues if your copy has them switched off, and you can run it again safely: issues that already exist are skipped.
 
 ## How it's organized
 
@@ -48,7 +48,7 @@ GlobomanticsShipping/
   Providers/          one folder per delivery provider
     HarborPost/       adapter, service codes, tracking statuses
     Swiftline/
-    FjordFreight/     being onboarded, nothing mapped yet
+    HavsgrenLines/    being onboarded, nothing mapped yet
   Shipments/          shipments, statuses, and the in-memory store
   Pages/              the Razor Pages UI
 GlobomanticsShipping.Tests/    tests, mirroring the app's folders
