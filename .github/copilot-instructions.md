@@ -27,7 +27,7 @@ Each provider has three files in `GlobomanticsShipping/Providers/<Provider>/`:
 
 When you change a mapping:
 
-- Take codes from the provider's integration spec in the provider catalog and copy them exactly. Never guess or invent a code.
+- Take codes from the provider's integration spec in the provider catalog (`docs/providers/`) and copy them exactly. Never guess or invent a code.
 - Use the `ServiceLevel` and `ShipmentStatus` values that already exist. Ask before adding new ones.
 - Tracking status dictionaries use `StringComparer.OrdinalIgnoreCase`.
 - Never map a code to `ShipmentStatus.Unknown`. Unknown is what Globomantics Shipping shows for codes that aren't mapped.
