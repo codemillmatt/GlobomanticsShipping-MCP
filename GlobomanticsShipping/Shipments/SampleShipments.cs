@@ -82,6 +82,11 @@ internal static class SampleShipments
             (20, "MANIFESTED", "Gothenburg"),
             (15, "COLLECTED", "Gothenburg warehouse"),
             (5, "ADDRESS_QUERY", "Havsgren Lines terminal Malmö")),
+
+        Build(now, "PP-104212", "harbor-post", "HP-ECO", new("Lucas Martin", "Example Street 12", "000 00", "Uppsala"), 1.4m, 2),
+
+        Build(now, "PP-104213", "harbor-post", "HP-PRI", new("Grace Lee", "Example Street 13", "000 00", "Malmö"), 2.1m, 4,
+            (3, "PRE_ADVICE", "Gothenburg")),
     ];
 
     private static Shipment Build(
@@ -91,6 +96,18 @@ internal static class SampleShipments
         string serviceCode,
         Recipient recipient,
         decimal weightKg,
+        params (double HoursAgo, string Code, string Location)[] events) =>
+        Build(now, reference, providerId, serviceCode, recipient, weightKg,
+            events.Length == 0 ? 0 : events[0].HoursAgo, events);
+
+    private static Shipment Build(
+        DateTimeOffset now,
+        string reference,
+        string providerId,
+        string serviceCode,
+        Recipient recipient,
+        decimal weightKg,
+        double bookedHoursAgo,
         params (double HoursAgo, string Code, string Location)[] events)
     {
         var shipment = new Shipment
@@ -100,7 +117,7 @@ internal static class SampleShipments
             ServiceCode = serviceCode,
             Recipient = recipient,
             WeightKg = weightKg,
-            BookedAt = now.AddHours(-events[0].HoursAgo),
+            BookedAt = now.AddHours(-bookedHoursAgo),
         };
 
         foreach (var (hoursAgo, code, location) in events)

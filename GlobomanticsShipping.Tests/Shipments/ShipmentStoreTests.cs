@@ -44,6 +44,38 @@ public class ShipmentStoreTests
     }
 
     [Fact]
+    public void SampleShipmentWithoutTrackingEventsIsBooked()
+    {
+        var shipment = _store.Find("PP-104212")!;
+        var overview = _providers.Describe(shipment);
+
+        Assert.Equal("PP-104212", shipment.Reference);
+        Assert.Equal("harbor-post", shipment.ProviderId);
+        Assert.Equal("harbor-post", overview.Provider.ProviderId);
+        Assert.Equal("HP-ECO", shipment.ServiceCode);
+        Assert.Equal("HP-ECO", overview.Service?.Code);
+        Assert.Equal(Now.AddHours(-2), shipment.BookedAt);
+        Assert.Empty(shipment.Events);
+        Assert.Equal(ShipmentStatus.Booked, overview.Status);
+    }
+
+    [Fact]
+    public void SampleShipmentWithPreAdviceIsBooked()
+    {
+        var shipment = _store.Find("PP-104213")!;
+        var overview = _providers.Describe(shipment);
+
+        Assert.Equal("PP-104213", shipment.Reference);
+        Assert.Equal("harbor-post", shipment.ProviderId);
+        Assert.Equal("harbor-post", overview.Provider.ProviderId);
+        Assert.Equal("HP-PRI", shipment.ServiceCode);
+        Assert.Equal("HP-PRI", overview.Service?.Code);
+        Assert.Equal(Now.AddHours(-4), shipment.BookedAt);
+        Assert.Equal([new TrackingEvent(Now.AddHours(-3), "PRE_ADVICE", "Gothenburg")], shipment.Events);
+        Assert.Equal(ShipmentStatus.Booked, overview.Status);
+    }
+
+    [Fact]
     public void EverySampleShipmentHasARegisteredProvider()
     {
         Assert.All(_store.All(), s => Assert.NotNull(_providers.Find(s.ProviderId)));
