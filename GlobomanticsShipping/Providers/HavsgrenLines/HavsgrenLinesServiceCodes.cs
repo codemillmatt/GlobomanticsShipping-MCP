@@ -4,7 +4,6 @@ namespace GlobomanticsShipping.Providers.HavsgrenLines;
 
 public static class HavsgrenLinesServiceCodes
 {
-    // From the Havsgren Lines integration spec: docs/providers/havsgren-lines.md
     public static IReadOnlyList<ServiceOption> All { get; } =
     [
         new("HL-ECO", "Havsgren Economy", ServiceLevel.Economy, TransitDays: 5),

@@ -4,7 +4,6 @@ namespace GlobomanticsShipping.Providers.HavsgrenLines;
 
 public static class HavsgrenLinesTrackingStatuses
 {
-    // From the Havsgren Lines integration spec: docs/providers/havsgren-lines.md
     public static IReadOnlyDictionary<string, ShipmentStatus> All { get; } =
         new Dictionary<string, ShipmentStatus>(StringComparer.OrdinalIgnoreCase)
         {
