@@ -8,7 +8,7 @@ internal static class SampleShipments
 {
     public static List<Shipment> Create(DateTimeOffset now) =>
     [
-        Build(now, "PP-104201", "harbor-post", "HP-ECO", new("Jonas Berg", "Ågatan 7", "582 22", "Linköping"), 2.4m,
+        Build(now, "PP-104201", "harbor-post", "HP-ECO", new("John Doe", "Example Street 1", "000 00", "Linköping"), 2.4m,
             (98, "PRE_ADVICE", "Gothenburg"),
             (90, "ACCEPTED", "Gothenburg terminal"),
             (70, "IN_TRANSIT", "Jönköping depot"),
@@ -16,12 +16,12 @@ internal static class SampleShipments
             (8, "OUT_FOR_DELIVERY", "Linköping"),
             (4, "DELIVERED", "Linköping")),
 
-        Build(now, "PP-104202", "harbor-post", "HP-PRI", new("Amira Haddad", "Kungsgatan 31", "753 21", "Uppsala"), 1.1m,
+        Build(now, "PP-104202", "harbor-post", "HP-PRI", new("Jane Smith", "Example Street 2", "000 00", "Uppsala"), 1.1m,
             (50, "PRE_ADVICE", "Gothenburg"),
             (44, "ACCEPTED", "Gothenburg terminal"),
             (20, "IN_TRANSIT", "Örebro depot")),
 
-        Build(now, "PP-104203", "harbor-post", "HP-ECO", new("Sofia Ek", "Södra Förstadsgatan 40", "211 43", "Malmö"), 5.6m,
+        Build(now, "PP-104203", "harbor-post", "HP-ECO", new("Michael Johnson", "Example Street 3", "000 00", "Malmö"), 5.6m,
             (120, "PRE_ADVICE", "Gothenburg"),
             (110, "ACCEPTED", "Gothenburg terminal"),
             (96, "IN_TRANSIT", "Halmstad depot"),
@@ -29,33 +29,33 @@ internal static class SampleShipments
             (27, "OUT_FOR_DELIVERY", "Malmö"),
             (22, "NOT_DELIVERED", "Malmö")),
 
-        Build(now, "PP-104204", "harbor-post", "HP-PRI", new("Erik Nyström", "Storgatan 18", "852 30", "Sundsvall"), 3.0m,
+        Build(now, "PP-104204", "harbor-post", "HP-PRI", new("Emily Williams", "Example Street 4", "000 00", "Sundsvall"), 3.0m,
             (75, "PRE_ADVICE", "Gothenburg"),
             (70, "ACCEPTED", "Gothenburg terminal"),
             (52, "IN_TRANSIT", "Gävle depot"),
             (40, "HELD", "Sundsvall depot")),
 
-        Build(now, "PP-104205", "swiftline", "GC-2H", new("Oskar Holm", "Linnégatan 22", "413 04", "Gothenburg"), 1.2m,
+        Build(now, "PP-104205", "swiftline", "GC-2H", new("James Brown", "Example Street 5", "000 00", "Gothenburg"), 1.2m,
             (3, "CRT", "Gothenburg"),
             (2.6, "PKU", "Gothenburg warehouse"),
             (2.2, "ENR", "Gothenburg"),
             (1.6, "OFD", "Gothenburg"),
             (1.1, "DLV", "Gothenburg")),
 
-        Build(now, "PP-104206", "swiftline", "GC-SD", new("Hanna Strand", "Viktoriagatan 2", "411 25", "Gothenburg"), 4.2m,
+        Build(now, "PP-104206", "swiftline", "GC-SD", new("Emma Taylor", "Example Street 6", "000 00", "Gothenburg"), 4.2m,
             (6, "CRT", "Gothenburg"),
             (5, "PKU", "Gothenburg warehouse"),
             (4.5, "ENR", "Gothenburg"),
             (0.5, "OFD", "Gothenburg")),
 
-        Build(now, "PP-104207", "swiftline", "GC-SD", new("Ingrid Sjöberg", "Kaserntorget 6", "411 18", "Gothenburg"), 0.9m,
+        Build(now, "PP-104207", "swiftline", "GC-SD", new("William Clark", "Example Street 7", "000 00", "Gothenburg"), 0.9m,
             (30, "CRT", "Gothenburg"),
             (29, "PKU", "Gothenburg warehouse"),
             (27, "OFD", "Gothenburg"),
             (26, "ATT", "Gothenburg"),
             (6, "RTS", "Gothenburg warehouse")),
 
-        Build(now, "PP-104208", "havsgren-lines", "HL-STD", new("Nora Lindqvist", "Sveavägen 64", "113 59", "Stockholm"), 1.8m,
+        Build(now, "PP-104208", "havsgren-lines", "HL-STD", new("Olivia Miller", "Example Street 8", "000 00", "Stockholm"), 1.8m,
             (52, "MANIFESTED", "Gothenburg"),
             (47, "COLLECTED", "Gothenburg warehouse"),
             (40, "AT_HUB", "Havsgren Lines terminal Jönköping"),
@@ -63,14 +63,14 @@ internal static class SampleShipments
             (14, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (3, "WITH_COURIER", "Stockholm")),
 
-        Build(now, "PP-104209", "havsgren-lines", "HL-NXT", new("Peter Wallin", "Götgatan 21", "116 46", "Stockholm"), 0.7m,
+        Build(now, "PP-104209", "havsgren-lines", "HL-NXT", new("Liam Anderson", "Example Street 9", "000 00", "Stockholm"), 0.7m,
             (30, "MANIFESTED", "Gothenburg"),
             (26, "COLLECTED", "Gothenburg warehouse"),
             (20, "AT_HUB", "Havsgren Lines terminal Stockholm"),
             (8, "WITH_COURIER", "Stockholm"),
             (6, "DELIVERED_NEIGHBOUR", "Stockholm")),
 
-        Build(now, "PP-104210", "havsgren-lines", "HL-ECO", new("Yasmin Farah", "Bangårdsgatan 3", "753 20", "Uppsala"), 6.5m,
+        Build(now, "PP-104210", "havsgren-lines", "HL-ECO", new("Sophia Lewis", "Example Street 10", "000 00", "Uppsala"), 6.5m,
             (70, "MANIFESTED", "Gothenburg"),
             (66, "COLLECTED", "Gothenburg warehouse"),
             (60, "AT_HUB", "Havsgren Lines terminal Jönköping"),
@@ -78,7 +78,7 @@ internal static class SampleShipments
             (24, "ATTEMPT_FAILED", "Uppsala"),
             (4, "IN_LOCKER", "Uppsala Central parcel locker")),
 
-        Build(now, "PP-104211", "havsgren-lines", "HL-STD", new("Viktor Åberg", "Davidshallsgatan 8", "211 45", "Malmö"), 2.2m,
+        Build(now, "PP-104211", "havsgren-lines", "HL-STD", new("Benjamin Thomas", "Example Street 11", "000 00", "Malmö"), 2.2m,
             (20, "MANIFESTED", "Gothenburg"),
             (15, "COLLECTED", "Gothenburg warehouse"),
             (5, "ADDRESS_QUERY", "Havsgren Lines terminal Malmö")),
