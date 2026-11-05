@@ -17,6 +17,19 @@ dotnet run --project GlobomanticsShipping
 Then open http://localhost:5080.
 
 Shipments are stored in memory. The app loads the starting shipments when it starts, and restarting the app clears any changes.
+Sample shipments and new bookings use references such as `GBL-104201`.
+
+## MCP course starting state
+
+The prepared database is `GlobomanticsShipping/Data/globomantics-operations.db`.
+It contains test delivery problems and recommended actions for the planned delivery-exceptions panel.
+The starting app does not contain that panel.
+Booking and tracking still use the in-memory store.
+
+The app includes `Microsoft.Data.Sqlite` for later panel development.
+The `Operations:DatabasePath` setting identifies the test database.
+Its path is relative to the app's content root.
+Read the [database notes](GlobomanticsShipping/Data/README.md) for the test cases.
 
 ## Run the tests
 

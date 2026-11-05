@@ -5,6 +5,7 @@ namespace GlobomanticsShipping.Shipments;
 /// </summary>
 public sealed class ShipmentStore
 {
+    private const string ReferencePrefix = "GBL-";
     private readonly Lock _lock = new();
     private readonly List<Shipment> _shipments;
     private readonly TimeProvider _time;
@@ -14,7 +15,7 @@ public sealed class ShipmentStore
     {
         _time = time;
         _shipments = SampleShipments.Create(time.GetUtcNow());
-        _nextNumber = _shipments.Select(s => int.Parse(s.Reference[3..])).DefaultIfEmpty(104200).Max() + 1;
+        _nextNumber = _shipments.Select(s => int.Parse(s.Reference[ReferencePrefix.Length..])).DefaultIfEmpty(104200).Max() + 1;
     }
 
     public IReadOnlyList<Shipment> All()
@@ -40,7 +41,7 @@ public sealed class ShipmentStore
         {
             var shipment = new Shipment
             {
-                Reference = $"PP-{_nextNumber++}",
+                Reference = $"{ReferencePrefix}{_nextNumber++}",
                 ProviderId = providerId,
                 ServiceCode = serviceCode,
                 Recipient = recipient,

@@ -21,7 +21,25 @@ public class ShipmentStoreTests
         var shipment = _store.Book("swiftline", "GC-ND", new("Ava Hall", "Example Street 100", "000 00", "Stockholm"), 1.5m);
 
         Assert.True(string.CompareOrdinal(shipment.Reference, highest) > 0);
+        Assert.Equal("GBL-104214", shipment.Reference);
         Assert.Same(shipment, _store.Find(shipment.Reference));
+    }
+
+    [Fact]
+    public void EverySampleShipmentUsesTheGblPrefix()
+    {
+        Assert.All(_store.All(), shipment => Assert.StartsWith("GBL-", shipment.Reference));
+    }
+
+    [Fact]
+    public void ConsecutiveBookingsKeepUniqueGblReferences()
+    {
+        var first = _store.Book("harbor-post", "HP-ECO", new("Ava Hall", "Example Street 100", "000 00", "Stockholm"), 1m);
+        var second = _store.Book("harbor-post", "HP-ECO", new("Ava Hall", "Example Street 101", "000 00", "Stockholm"), 1m);
+
+        Assert.Equal("GBL-104214", first.Reference);
+        Assert.Equal("GBL-104215", second.Reference);
+        Assert.Same(first, _store.Find("gbl-104214"));
     }
 
     [Fact]
@@ -38,7 +56,7 @@ public class ShipmentStoreTests
     [Fact]
     public void StatusComesFromTheLatestTrackingEvent()
     {
-        var shipment = _store.Find("PP-104201")!;
+        var shipment = _store.Find("GBL-104201")!;
 
         Assert.Equal(ShipmentStatus.Delivered, _providers.Describe(shipment).Status);
     }
@@ -46,10 +64,10 @@ public class ShipmentStoreTests
     [Fact]
     public void SampleShipmentWithoutTrackingEventsIsBooked()
     {
-        var shipment = _store.Find("PP-104212")!;
+        var shipment = _store.Find("GBL-104212")!;
         var overview = _providers.Describe(shipment);
 
-        Assert.Equal("PP-104212", shipment.Reference);
+        Assert.Equal("GBL-104212", shipment.Reference);
         Assert.Equal("harbor-post", shipment.ProviderId);
         Assert.Equal("harbor-post", overview.Provider.ProviderId);
         Assert.Equal("HP-ECO", shipment.ServiceCode);
@@ -62,10 +80,10 @@ public class ShipmentStoreTests
     [Fact]
     public void SampleShipmentWithPreAdviceIsBooked()
     {
-        var shipment = _store.Find("PP-104213")!;
+        var shipment = _store.Find("GBL-104213")!;
         var overview = _providers.Describe(shipment);
 
-        Assert.Equal("PP-104213", shipment.Reference);
+        Assert.Equal("GBL-104213", shipment.Reference);
         Assert.Equal("harbor-post", shipment.ProviderId);
         Assert.Equal("harbor-post", overview.Provider.ProviderId);
         Assert.Equal("HP-PRI", shipment.ServiceCode);

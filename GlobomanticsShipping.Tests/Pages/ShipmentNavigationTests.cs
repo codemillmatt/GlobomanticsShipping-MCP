@@ -22,7 +22,7 @@ public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Progr
     [InlineData("/")]
     [InlineData("/Providers")]
     [InlineData("/Shipments/New")]
-    [InlineData("/shipments/PP-104201")]
+    [InlineData("/shipments/GBL-104201")]
     [InlineData("/Error")]
     public async Task PagesDisplayTheAppName(string path)
     {
@@ -96,7 +96,7 @@ public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Progr
     [Fact]
     public async Task DirectDetailsLinkReturnsToAllShipments()
     {
-        var detailsHtml = await _client.GetStringAsync("/shipments/PP-104201");
+        var detailsHtml = await _client.GetStringAsync("/shipments/GBL-104201");
         var backLink = Assert.Single(Links(detailsHtml, "back"));
         var query = QueryHelpers.ParseQuery(new Uri(_client.BaseAddress!, backLink).Query);
 
@@ -104,6 +104,17 @@ public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Progr
         Assert.False(query.ContainsKey("provider"));
         var returnedHtml = await _client.GetStringAsync(backLink);
         Assert.Equal(Links(await _client.GetStringAsync("/"), "reference"), Links(returnedHtml, "reference"));
+    }
+
+    [Fact]
+    public async Task CourseStartStillShowsTrackingWithoutTheExceptionsFeature()
+    {
+        var html = await _client.GetStringAsync("/shipments/GBL-104211");
+
+        Assert.Contains("GBL-104211", html);
+        Assert.Contains("Tracking", html);
+        Assert.DoesNotContain("Delivery exceptions", html, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("No unresolved delivery problems.", html);
     }
 
     private static string[] Links(string html, string cssClass) =>
