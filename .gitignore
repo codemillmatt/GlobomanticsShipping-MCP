@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Operations database. The app creates it on first run from Data/schema.sql and Data/seed.sql.
+GlobomanticsShipping/Data/*.db
+GlobomanticsShipping/Data/*.db-*
+GlobomanticsShipping/Data/.*.tmp

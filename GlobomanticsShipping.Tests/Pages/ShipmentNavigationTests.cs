@@ -3,14 +3,15 @@ using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
 using GlobomanticsShipping.Pages;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Pages;
 
-public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Program>>
+public class ShipmentNavigationTests : IClassFixture<TestAppFactory>
 {
     private readonly HttpClient _client;
 
-    public ShipmentNavigationTests(WebApplicationFactory<Program> factory)
+    public ShipmentNavigationTests(TestAppFactory factory)
     {
         _client = factory.CreateClient(new WebApplicationFactoryClientOptions
         {
@@ -107,7 +108,7 @@ public class ShipmentNavigationTests : IClassFixture<WebApplicationFactory<Progr
     }
 
     [Fact]
-    public async Task CourseStartStillShowsTrackingWithoutTheExceptionsFeature()
+    public async Task DetailsPageShowsTrackingWithoutAnExceptionsPanel()
     {
         var html = await _client.GetStringAsync("/shipments/GBL-104211");
 

@@ -21,7 +21,7 @@ public class IndexModel(ShipmentStore store, ProviderDirectory providers, TimePr
     [BindProperty(SupportsGet = true)]
     public string? Provider { get; set; }
 
-    public IReadOnlyList<IProviderAdapter> Providers => providers.All;
+    public IReadOnlyList<Provider> Providers => providers.All;
     public IReadOnlyList<ShipmentOverview> Shipments { get; private set; } = [];
     public Dictionary<string, int> Counts { get; } = [];
     public DateTimeOffset Now { get; private set; }

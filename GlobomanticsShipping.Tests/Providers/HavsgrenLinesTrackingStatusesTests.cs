@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HavsgrenLines;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class HavsgrenLinesTrackingStatusesTests
 {
-    private readonly HavsgrenLinesAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("havsgren-lines");
 
     [Theory]
     [InlineData("MANIFESTED", ShipmentStatus.Booked)]
@@ -20,12 +20,12 @@ public class HavsgrenLinesTrackingStatusesTests
     [InlineData("ADDRESS_QUERY", ShipmentStatus.OnHold)]
     public void MapsTrackingCode(string code, ShipmentStatus expected)
     {
-        Assert.Equal(expected, _adapter.ToShipmentStatus(code));
+        Assert.Equal(expected, _provider.ToShipmentStatus(code));
     }
 
     [Fact]
     public void MapsEveryCodeInTheSpec()
     {
-        Assert.Equal(9, _adapter.TrackingStatuses.Count);
+        Assert.Equal(9, _provider.TrackingStatuses.Count);
     }
 }

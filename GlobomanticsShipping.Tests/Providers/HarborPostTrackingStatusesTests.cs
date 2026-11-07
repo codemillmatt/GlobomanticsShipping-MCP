@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HarborPost;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class HarborPostTrackingStatusesTests
 {
-    private readonly HarborPostAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("harbor-post");
 
     [Theory]
     [InlineData("PRE_ADVICE", ShipmentStatus.Booked)]
@@ -21,12 +21,12 @@ public class HarborPostTrackingStatusesTests
     [InlineData("RETURNED", ShipmentStatus.Returned)]
     public void MapsTrackingCode(string code, ShipmentStatus expected)
     {
-        Assert.Equal(expected, _adapter.ToShipmentStatus(code));
+        Assert.Equal(expected, _provider.ToShipmentStatus(code));
     }
 
     [Fact]
     public void MapsEveryCodeInTheSpec()
     {
-        Assert.Equal(10, _adapter.TrackingStatuses.Count);
+        Assert.Equal(10, _provider.TrackingStatuses.Count);
     }
 }

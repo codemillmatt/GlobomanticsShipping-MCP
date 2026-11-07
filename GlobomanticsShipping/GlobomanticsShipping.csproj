@@ -8,7 +8,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
-    <None Update="Data/globomantics-operations.db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data/schema.sql" LogicalName="GlobomanticsShipping.Data.schema.sql" />
+    <EmbeddedResource Include="Data/seed.sql" LogicalName="GlobomanticsShipping.Data.seed.sql" />
   </ItemGroup>
 
 </Project>

@@ -14,8 +14,8 @@ public class NewModel(ShipmentStore store, ProviderDirectory providers) : PageMo
     [TempData]
     public string? Notice { get; set; }
 
-    public IReadOnlyList<IProviderAdapter> Bookable => providers.All.Where(p => p.Services.Count > 0).ToList();
-    public IReadOnlyList<IProviderAdapter> NotBookable => providers.All.Where(p => p.Services.Count == 0).ToList();
+    public IReadOnlyList<Provider> Bookable => providers.All.Where(p => p.Services.Count > 0).ToList();
+    public IReadOnlyList<Provider> NotBookable => providers.All.Where(p => p.Services.Count == 0).ToList();
 
     public void OnGet()
     {
@@ -43,7 +43,7 @@ public class NewModel(ShipmentStore store, ProviderDirectory providers) : PageMo
         return RedirectToPage("/Shipments/Details", new { reference = shipment.Reference });
     }
 
-    public static string ServiceValue(IProviderAdapter provider, ServiceOption service) =>
+    public static string ServiceValue(Provider provider, ServiceOption service) =>
         $"{provider.ProviderId}/{service.Code}";
 
     private static (string ProviderId, string ServiceCode) SplitService(string? value)

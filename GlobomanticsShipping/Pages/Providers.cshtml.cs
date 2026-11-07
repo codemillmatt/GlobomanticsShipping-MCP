@@ -31,4 +31,4 @@ public class ProvidersModel(ProviderDirectory providers, ShipmentStore store) : 
     }
 }
 
-public sealed record ProviderSummary(IProviderAdapter Provider, int ShipmentCount, IReadOnlyList<string> UnrecognisedCodes);
+public sealed record ProviderSummary(Provider Provider, int ShipmentCount, IReadOnlyList<string> UnrecognisedCodes);

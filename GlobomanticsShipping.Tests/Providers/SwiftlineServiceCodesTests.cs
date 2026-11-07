@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class SwiftlineServiceCodesTests
 {
-    private readonly SwiftlineAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("swiftline");
 
     [Theory]
     [InlineData("GC-2H", "Two-hour courier", ServiceLevel.SameDay, 0)]
@@ -14,7 +14,7 @@ public class SwiftlineServiceCodesTests
     [InlineData("GC-ND", "Next-day courier", ServiceLevel.Express, 1)]
     public void MapsServiceCode(string code, string name, ServiceLevel level, int transitDays)
     {
-        var service = _adapter.FindService(code);
+        var service = _provider.FindService(code);
 
         Assert.Equal(new ServiceOption(code, name, level, transitDays), service);
     }
@@ -22,6 +22,6 @@ public class SwiftlineServiceCodesTests
     [Fact]
     public void OffersOnlyTheServicesInTheSpec()
     {
-        Assert.Equal(["GC-2H", "GC-SD", "GC-ND"], _adapter.Services.Select(s => s.Code));
+        Assert.Equal(["GC-2H", "GC-SD", "GC-ND"], _provider.Services.Select(s => s.Code));
     }
 }

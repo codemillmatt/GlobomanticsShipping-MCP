@@ -1,24 +1,30 @@
+using GlobomanticsShipping.Data;
 using GlobomanticsShipping.Shipments;
 
 namespace GlobomanticsShipping.Providers;
 
 /// <summary>
-/// Looks up the adapter for a provider and uses it to describe shipments in Globomantics Shipping's terms.
+/// Loads providers from the operations database and uses them to describe shipments in Globomantics Shipping's terms.
 /// </summary>
-public sealed class ProviderDirectory(IEnumerable<IProviderAdapter> adapters)
+public sealed class ProviderDirectory
 {
-    private readonly IReadOnlyList<IProviderAdapter> _adapters = [.. adapters];
+    private readonly IReadOnlyList<Provider> _providers;
 
-    public IReadOnlyList<IProviderAdapter> All => _adapters;
+    public ProviderDirectory(ShippingDatabase database)
+    {
+        _providers = Load(database);
+    }
 
-    public IProviderAdapter? Find(string providerId) =>
-        _adapters.FirstOrDefault(a =>
-            string.Equals(a.ProviderId, providerId, StringComparison.OrdinalIgnoreCase));
+    public IReadOnlyList<Provider> All => _providers;
+
+    public Provider? Find(string providerId) =>
+        _providers.FirstOrDefault(p =>
+            string.Equals(p.ProviderId, providerId, StringComparison.OrdinalIgnoreCase));
 
     public ShipmentOverview Describe(Shipment shipment)
     {
         var provider = Find(shipment.ProviderId)
-            ?? throw new InvalidOperationException($"No adapter is registered for provider '{shipment.ProviderId}'.");
+            ?? throw new InvalidOperationException($"No provider is registered with id '{shipment.ProviderId}'.");
 
         var status = shipment.LatestEvent is { } latest
             ? provider.ToShipmentStatus(latest.StatusCode)
@@ -26,11 +32,74 @@ public sealed class ProviderDirectory(IEnumerable<IProviderAdapter> adapters)
 
         return new ShipmentOverview(shipment, provider, provider.FindService(shipment.ServiceCode), status);
     }
+
+    private static List<Provider> Load(ShippingDatabase database)
+    {
+        using var connection = database.Open();
+
+        var services = new Dictionary<string, List<ServiceOption>>(StringComparer.OrdinalIgnoreCase);
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT provider_id, service_code, service_name, service_level, transit_days
+                FROM provider_services
+                ORDER BY provider_id, sort_order
+                """;
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var list = services.TryGetValue(reader.GetString(0), out var existing)
+                    ? existing
+                    : services[reader.GetString(0)] = [];
+                list.Add(new ServiceOption(
+                    reader.GetString(1),
+                    reader.GetString(2),
+                    Enum.Parse<ServiceLevel>(reader.GetString(3)),
+                    reader.GetInt32(4)));
+            }
+        }
+
+        var mappings = new Dictionary<string, Dictionary<string, ShipmentStatus>>(StringComparer.OrdinalIgnoreCase);
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT provider_id, status_code, shipment_status
+                FROM provider_status_mappings
+                ORDER BY provider_id, status_code
+                """;
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var map = mappings.TryGetValue(reader.GetString(0), out var existing)
+                    ? existing
+                    : mappings[reader.GetString(0)] = new(StringComparer.OrdinalIgnoreCase);
+                map[reader.GetString(1)] = Enum.Parse<ShipmentStatus>(reader.GetString(2));
+            }
+        }
+
+        var providers = new List<Provider>();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "SELECT provider_id, display_name FROM providers ORDER BY display_name";
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                var id = reader.GetString(0);
+                providers.Add(new Provider(
+                    id,
+                    reader.GetString(1),
+                    services.GetValueOrDefault(id) ?? [],
+                    mappings.GetValueOrDefault(id) ?? new Dictionary<string, ShipmentStatus>(StringComparer.OrdinalIgnoreCase)));
+            }
+        }
+
+        return providers;
+    }
 }
 
 /// <summary>A shipment together with what its provider's codes mean.</summary>
 public sealed record ShipmentOverview(
     Shipment Shipment,
-    IProviderAdapter Provider,
+    Provider Provider,
     ServiceOption? Service,
     ShipmentStatus Status);

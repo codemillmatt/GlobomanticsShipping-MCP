@@ -1,7 +1,5 @@
+using GlobomanticsShipping.Data;
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HarborPost;
-using GlobomanticsShipping.Providers.HavsgrenLines;
-using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,9 +7,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddSingleton(TimeProvider.System);
 
-builder.Services.AddSingleton<IProviderAdapter, HarborPostAdapter>();
-builder.Services.AddSingleton<IProviderAdapter, SwiftlineAdapter>();
-builder.Services.AddSingleton<IProviderAdapter, HavsgrenLinesAdapter>();
+builder.Services.AddSingleton(services =>
+{
+    var configuredPath = builder.Configuration["Operations:DatabasePath"]
+        ?? throw new InvalidOperationException("Set Operations:DatabasePath in configuration.");
+    var database = new ShippingDatabase(Path.GetFullPath(configuredPath, builder.Environment.ContentRootPath));
+    database.EnsureCreated(services.GetRequiredService<TimeProvider>());
+    return database;
+});
 builder.Services.AddSingleton<ProviderDirectory>();
 builder.Services.AddSingleton<ShipmentStore>();
 

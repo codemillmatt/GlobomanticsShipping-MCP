@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HarborPost;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class HarborPostServiceCodesTests
 {
-    private readonly HarborPostAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("harbor-post");
 
     [Theory]
     [InlineData("HP-ECO", "Harbor Economy", ServiceLevel.Economy, 4)]
@@ -14,7 +14,7 @@ public class HarborPostServiceCodesTests
     [InlineData("HP-EXP", "Harbor Express", ServiceLevel.Express, 1)]
     public void MapsServiceCode(string code, string name, ServiceLevel level, int transitDays)
     {
-        var service = _adapter.FindService(code);
+        var service = _provider.FindService(code);
 
         Assert.Equal(new ServiceOption(code, name, level, transitDays), service);
     }
@@ -22,6 +22,6 @@ public class HarborPostServiceCodesTests
     [Fact]
     public void OffersOnlyTheServicesInTheSpec()
     {
-        Assert.Equal(["HP-ECO", "HP-PRI", "HP-EXP"], _adapter.Services.Select(s => s.Code));
+        Assert.Equal(["HP-ECO", "HP-PRI", "HP-EXP"], _provider.Services.Select(s => s.Code));
     }
 }

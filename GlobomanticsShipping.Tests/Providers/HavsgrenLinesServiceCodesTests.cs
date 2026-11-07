@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HavsgrenLines;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class HavsgrenLinesServiceCodesTests
 {
-    private readonly HavsgrenLinesAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("havsgren-lines");
 
     [Theory]
     [InlineData("HL-ECO", "Havsgren Economy", ServiceLevel.Economy, 5)]
@@ -14,7 +14,7 @@ public class HavsgrenLinesServiceCodesTests
     [InlineData("HL-NXT", "Havsgren Next Day", ServiceLevel.Express, 1)]
     public void MapsServiceCode(string code, string name, ServiceLevel level, int transitDays)
     {
-        var service = _adapter.FindService(code);
+        var service = _provider.FindService(code);
 
         Assert.Equal(new ServiceOption(code, name, level, transitDays), service);
     }
@@ -22,6 +22,6 @@ public class HavsgrenLinesServiceCodesTests
     [Fact]
     public void OffersOnlyTheServicesInTheSpec()
     {
-        Assert.Equal(["HL-ECO", "HL-STD", "HL-NXT"], _adapter.Services.Select(s => s.Code));
+        Assert.Equal(["HL-ECO", "HL-STD", "HL-NXT"], _provider.Services.Select(s => s.Code));
     }
 }

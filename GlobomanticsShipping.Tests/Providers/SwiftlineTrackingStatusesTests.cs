@@ -1,12 +1,12 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
 public class SwiftlineTrackingStatusesTests
 {
-    private readonly SwiftlineAdapter _adapter = new();
+    private readonly Provider _provider = TestDatabase.Shared.Provider("swiftline");
 
     [Theory]
     [InlineData("CRT", ShipmentStatus.Booked)]
@@ -19,12 +19,12 @@ public class SwiftlineTrackingStatusesTests
     [InlineData("RTS", ShipmentStatus.Returned)]
     public void MapsTrackingCode(string code, ShipmentStatus expected)
     {
-        Assert.Equal(expected, _adapter.ToShipmentStatus(code));
+        Assert.Equal(expected, _provider.ToShipmentStatus(code));
     }
 
     [Fact]
     public void MapsEveryCodeInTheSpec()
     {
-        Assert.Equal(8, _adapter.TrackingStatuses.Count);
+        Assert.Equal(8, _provider.TrackingStatuses.Count);
     }
 }

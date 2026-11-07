@@ -1,29 +1,34 @@
-# Test database for the course
+# Operations database
 
-`globomantics-operations.db` contains test delivery problems and their playbooks.
-Each playbook gives the team's recommended action for a problem type.
-These are test records, not production records.
-The database supports the planned delivery-exceptions panel.
-The panel does not exist in this starting app.
+The operations database is a SQLite file. Its default location is `Data/globomantics-operations.db`, set by `Operations:DatabasePath` in `appsettings.json`.
 
-The app includes `Microsoft.Data.Sqlite` and the `Operations:DatabasePath` setting.
-When you add data access, resolve that path against the app's content root.
-Open the database read-only.
-Do not replace the in-memory shipment store.
-
-| Shipment | Test data |
+| File | Purpose |
 |---|---|
-| GBL-104203 | One failed delivery attempt remains unresolved. |
-| GBL-104204 | One depot hold remains unresolved. |
-| GBL-104211 | Two problems remain unresolved. One problem is resolved. |
-| GBL-104210 | The only problem is resolved. |
-| GBL-104201 | This shipment has no problems. |
+| `schema.sql` | Creates every table and index. |
+| `seed.sql` | Loads providers, their codes, exception playbooks, and starting shipments for a local copy. |
+| `ShippingDatabase.cs` | Opens connections and creates the file from the two scripts when it is missing. |
 
-The internal MCP server reads this database's structure, not its shipment rows.
-Its separate development-rules tool specifies which problems to show, their order, and their recommended actions.
-The server helps during development.
-The app runs without it.
+## Tables
 
-Shipment references start with `GBL-` in the database and the in-memory store.
-The test database uses fixed dates.
-The tracking samples still use times relative to app startup.
+| Table | Contents |
+|---|---|
+| `providers` | Delivery providers we book with. |
+| `provider_services` | The services each provider offers, with our service level and transit days. |
+| `provider_status_mappings` | Each provider tracking code and the Globomantics Shipping status it means. |
+| `shipments` | Booked shipments. References use the format `GBL-` followed by six digits. |
+| `tracking_events` | Tracking updates exactly as the provider sent them. |
+| `exception_playbooks` | Each type of delivery problem, its priority, and the recommended action from Operations. |
+| `delivery_exceptions` | Delivery problems reported for shipments. A problem is open until it has a resolved time. |
+
+All times are UTC text in the format `yyyy-MM-ddTHH:mm:ss.fffZ`.
+Weights are whole grams.
+Every connection turns on foreign keys.
+
+## Changing the schema
+
+1. Change `schema.sql` and, if needed, `seed.sql`.
+2. Increase `PRAGMA user_version` at the top of `schema.sql`.
+3. Delete your local database file so the app creates it again.
+4. Run the tests.
+
+The app does not migrate an existing file.

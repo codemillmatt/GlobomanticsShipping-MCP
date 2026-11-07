@@ -2,7 +2,7 @@
 
 Globomantics Shipping books parcels with several delivery providers and shows where each one is.
 
-Every provider uses its own codes. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own service levels and statuses through a small adapter per provider.
+Every provider uses its own codes. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own service levels and statuses. The operations database holds those translations, so a new provider or a new code is a data change, not a code change.
 
 ## Requirements
 
@@ -16,36 +16,39 @@ dotnet run --project GlobomanticsShipping
 
 Then open http://localhost:5080.
 
-Shipments are stored in memory. The app loads the starting shipments when it starts, and restarting the app clears any changes.
-Sample shipments and new bookings use references such as `GBL-104201`.
+## Operations database
 
-## MCP course starting state
+The app stores providers, shipments, tracking events, and delivery problems in a SQLite database.
+The `Operations:DatabasePath` setting gives its location. The path is relative to the app's content root.
 
-The prepared database is `GlobomanticsShipping/Data/globomantics-operations.db`.
-It contains test delivery problems and recommended actions for the planned delivery-exceptions panel.
-The starting app does not contain that panel.
-Booking and tracking still use the in-memory store.
+If the database file does not exist, the app creates it when it starts.
+It runs `Data/schema.sql` and then `Data/seed.sql`.
+The seed data gives a local copy realistic shipments, with times relative to the moment the database is created.
+Bookings you make are kept when you restart the app.
 
-The app includes `Microsoft.Data.Sqlite` for later panel development.
-The `Operations:DatabasePath` setting identifies the test database.
-Its path is relative to the app's content root.
-Read the [database notes](GlobomanticsShipping/Data/README.md) for the test cases.
+To start again with fresh data, stop the app and delete the database file:
+
+```bash
+rm GlobomanticsShipping/Data/globomantics-operations.db
+```
+
+The database file is not in source control. Read the [database notes](GlobomanticsShipping/Data/README.md) for the tables.
 
 ## Run the tests
 
 ```bash
-dotnet test
+dotnet test GlobomanticsShipping.slnx
 ```
+
+Each test creates its own temporary database. The tests do not touch your local database file.
 
 ## Project structure
 
 ```
 GlobomanticsShipping/
-  Providers/          one folder per delivery provider
-    HarborPost/       adapter, service codes, tracking statuses
-    Swiftline/
-    HavsgrenLines/
-  Shipments/          shipments, statuses, and the in-memory store
+  Data/               schema, seed data, and database creation
+  Providers/          providers and their service and tracking codes
+  Shipments/          shipments, statuses, and the shipment store
   Pages/              the Razor Pages UI
 GlobomanticsShipping.Tests/    tests, mirroring the app's folders
 ```

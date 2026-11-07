@@ -1,17 +1,24 @@
 using GlobomanticsShipping.Providers;
-using GlobomanticsShipping.Providers.HarborPost;
-using GlobomanticsShipping.Providers.HavsgrenLines;
-using GlobomanticsShipping.Providers.Swiftline;
 using GlobomanticsShipping.Shipments;
+using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Shipments;
 
-public class ShipmentStoreTests
+public sealed class ShipmentStoreTests : IDisposable
 {
-    private static readonly DateTimeOffset Now = new(2026, 10, 9, 12, 0, 0, TimeSpan.Zero);
+    private static readonly DateTimeOffset Now = TestDatabase.Now;
 
-    private readonly ShipmentStore _store = new(new FixedTimeProvider(Now));
-    private readonly ProviderDirectory _providers = new([new HarborPostAdapter(), new SwiftlineAdapter(), new HavsgrenLinesAdapter()]);
+    private readonly TestDatabase _database = new();
+    private readonly ShipmentStore _store;
+    private readonly ProviderDirectory _providers;
+
+    public ShipmentStoreTests()
+    {
+        _store = _database.CreateStore();
+        _providers = _database.CreateProviders();
+    }
+
+    public void Dispose() => _database.Dispose();
 
     [Fact]
     public void BookingGivesTheShipmentTheNextReference()
@@ -22,7 +29,7 @@ public class ShipmentStoreTests
 
         Assert.True(string.CompareOrdinal(shipment.Reference, highest) > 0);
         Assert.Equal("GBL-104214", shipment.Reference);
-        Assert.Same(shipment, _store.Find(shipment.Reference));
+        AssertSameShipment(shipment, _store.Find(shipment.Reference));
     }
 
     [Fact]
@@ -39,7 +46,7 @@ public class ShipmentStoreTests
 
         Assert.Equal("GBL-104214", first.Reference);
         Assert.Equal("GBL-104215", second.Reference);
-        Assert.Same(first, _store.Find("gbl-104214"));
+        AssertSameShipment(first, _store.Find("gbl-104214"));
     }
 
     [Fact]
@@ -99,8 +106,25 @@ public class ShipmentStoreTests
         Assert.All(_store.All(), s => Assert.NotNull(_providers.Find(s.ProviderId)));
     }
 
-    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
+    [Fact]
+    public void BookedShipmentIsStillThereForANewStore()
     {
-        public override DateTimeOffset GetUtcNow() => now;
+        var booked = _store.Book("havsgren-lines", "HL-STD", new("Ava Hall", "Example Street 102", "000 00", "Stockholm"), 12.345m);
+
+        var reloaded = _database.CreateStore().Find(booked.Reference);
+
+        AssertSameShipment(booked, reloaded);
+    }
+
+    private static void AssertSameShipment(Shipment expected, Shipment? actual)
+    {
+        Assert.NotNull(actual);
+        Assert.Equal(expected.Reference, actual.Reference);
+        Assert.Equal(expected.ProviderId, actual.ProviderId);
+        Assert.Equal(expected.ServiceCode, actual.ServiceCode);
+        Assert.Equal(expected.Recipient, actual.Recipient);
+        Assert.Equal(expected.WeightKg, actual.WeightKg);
+        Assert.Equal(expected.BookedAt, actual.BookedAt);
+        Assert.Equal(expected.Events, actual.Events);
     }
 }
