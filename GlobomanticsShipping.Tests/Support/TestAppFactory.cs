@@ -11,9 +11,11 @@ public sealed class TestAppFactory : WebApplicationFactory<Program>
 {
     private readonly string _folder = Path.Combine(Path.GetTempPath(), $"globomantics-app-tests-{Guid.NewGuid():N}");
 
+    public string DatabasePath => Path.Combine(_folder, "globomantics-operations.db");
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseSetting("Operations:DatabasePath", Path.Combine(_folder, "globomantics-operations.db"));
+        builder.UseSetting("Operations:DatabasePath", DatabasePath);
     }
 
     protected override void Dispose(bool disposing)

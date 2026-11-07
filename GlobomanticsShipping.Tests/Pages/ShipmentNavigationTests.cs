@@ -19,6 +19,17 @@ public class ShipmentNavigationTests : IClassFixture<TestAppFactory>
         });
     }
 
+    [Fact]
+    public void DatabaseIsCreatedOnStartupBeforeTheFirstRequest()
+    {
+        using var factory = new TestAppFactory();
+        Assert.False(File.Exists(factory.DatabasePath));
+
+        _ = factory.Server;
+
+        Assert.True(File.Exists(factory.DatabasePath));
+    }
+
     [Theory]
     [InlineData("/")]
     [InlineData("/Providers")]

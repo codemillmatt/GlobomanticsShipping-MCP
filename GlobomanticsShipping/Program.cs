@@ -20,6 +20,8 @@ builder.Services.AddSingleton<ShipmentStore>();
 
 var app = builder.Build();
 
+app.Services.GetRequiredService<ShippingDatabase>();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
