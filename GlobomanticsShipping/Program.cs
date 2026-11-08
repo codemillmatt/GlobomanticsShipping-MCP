@@ -17,6 +17,7 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddSingleton<ProviderDirectory>();
 builder.Services.AddSingleton<ShipmentStore>();
+builder.Services.AddSingleton<DeliveryExceptionStore>();
 
 var app = builder.Build();
 

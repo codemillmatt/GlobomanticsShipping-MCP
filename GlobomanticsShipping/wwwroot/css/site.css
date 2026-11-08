@@ -507,8 +507,15 @@ th {
     fill: var(--ink);
 }
 
-/* Shipment details: tracking timeline */
+/* Shipment details: activity panels */
 
+.shipment-activity {
+    display: grid;
+    gap: 2rem;
+    min-width: 0;
+}
+
+.delivery-exceptions,
 .tracking {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -516,8 +523,31 @@ th {
     padding: 1.25rem 1.5rem;
 }
 
+.delivery-exceptions h2,
 .tracking h2 {
     margin-bottom: 1rem;
+}
+
+.delivery-problems {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+.delivery-problems li + li {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.delivery-problems h3 {
+    font-size: 1rem;
+}
+
+.delivery-problems p {
+    margin: 0.5rem 0 0;
+    white-space: pre-line;
 }
 
 .timeline {

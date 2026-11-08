@@ -66,35 +66,63 @@
         <partial name="_Barcode" model="shipment.Reference" />
     </article>
 
-    <section class="tracking" aria-labelledby="tracking-heading">
-        <h2 id="tracking-heading">Tracking</h2>
+    <div class="shipment-activity">
+        <section class="delivery-exceptions" aria-labelledby="delivery-exceptions-heading">
+            <h2 id="delivery-exceptions-heading">Delivery exceptions</h2>
 
-        @if (Model.Timeline.Count == 0)
-        {
-            <p class="muted">@provider.DisplayName hasn't sent any updates yet. They usually arrive once the parcel is collected.</p>
-        }
-        else
-        {
-            <ol class="timeline">
-                @foreach (var (trackingEvent, status) in Model.Timeline)
-                {
-                    <li class="timeline-item tone-@status.Tone()">
-                        <strong>@status.DisplayName()</strong>
-                        <time datetime="@trackingEvent.OccurredAt.ToString("O")">@Formatting.Timestamp(trackingEvent.OccurredAt)</time>
-                        <p class="timeline-detail">
-                            @trackingEvent.Location
-                            @if (status is ShipmentStatus.Unknown)
-                            {
-                                <span class="unmapped">@provider.DisplayName sent <code>@trackingEvent.StatusCode</code>, which Globomantics Shipping doesn't recognise yet</span>
-                            }
-                            else
-                            {
-                                <span class="timeline-code">Provider code <code>@trackingEvent.StatusCode</code></span>
-                            }
-                        </p>
-                    </li>
-                }
-            </ol>
-        }
-    </section>
+            @if (!Model.DeliveryExceptionsAvailable)
+            {
+                <p role="status">Delivery problem information is not available.</p>
+            }
+            else if (Model.DeliveryExceptions.Count == 0)
+            {
+                <p class="muted">No unresolved delivery problems.</p>
+            }
+            else
+            {
+                <ol class="delivery-problems">
+                    @foreach (var problem in Model.DeliveryExceptions)
+                    {
+                        <li>
+                            <h3>@problem.Title</h3>
+                            <p>@problem.Details</p>
+                            <p><strong>Recommended next action:</strong> @problem.RecommendedAction</p>
+                        </li>
+                    }
+                </ol>
+            }
+        </section>
+
+        <section class="tracking" aria-labelledby="tracking-heading">
+            <h2 id="tracking-heading">Tracking</h2>
+
+            @if (Model.Timeline.Count == 0)
+            {
+                <p class="muted">@provider.DisplayName hasn't sent any updates yet. They usually arrive once the parcel is collected.</p>
+            }
+            else
+            {
+                <ol class="timeline">
+                    @foreach (var (trackingEvent, status) in Model.Timeline)
+                    {
+                        <li class="timeline-item tone-@status.Tone()">
+                            <strong>@status.DisplayName()</strong>
+                            <time datetime="@trackingEvent.OccurredAt.ToString("O")">@Formatting.Timestamp(trackingEvent.OccurredAt)</time>
+                            <p class="timeline-detail">
+                                @trackingEvent.Location
+                                @if (status is ShipmentStatus.Unknown)
+                                {
+                                    <span class="unmapped">@provider.DisplayName sent <code>@trackingEvent.StatusCode</code>, which Globomantics Shipping doesn't recognise yet</span>
+                                }
+                                else
+                                {
+                                    <span class="timeline-code">Provider code <code>@trackingEvent.StatusCode</code></span>
+                                }
+                            </p>
+                        </li>
+                    }
+                </ol>
+            }
+        </section>
+    </div>
 </div>

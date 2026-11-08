@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "globomantics-internal": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": ["Globomantics.InternalMcp@1.0.1", "--yes", "--verbosity", "quiet"],
+      "tools": ["get_database_schema", "get_business_rules"]
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "tools": ["microsoft_docs_search", "microsoft_docs_fetch", "microsoft_code_sample_search"]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "tools": ["*"]
+    }
+  }
+}

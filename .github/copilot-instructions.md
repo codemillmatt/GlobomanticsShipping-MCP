@@ -6,6 +6,14 @@
 - SQLite through `Microsoft.Data.Sqlite`. Do not add Entity Framework Core, Dapper, or another data-access library.
 - xUnit tests in `GlobomanticsShipping.Tests`.
 
+## MCP servers
+
+- At session start, check whether tools from globomantics-internal, microsoft-learn, and context7 are available. Name any missing server in your first response. If you cannot determine availability, say that it is unverified. Available tools do not prove a successful connection.
+- Use globomantics-internal for the database description and the business rules. Call get_business_rules before you build or change a feature. Call get_database_schema before you write SQL.
+- Use Context7 for current third-party library documentation. Use Microsoft Learn for Microsoft platform documentation, including Microsoft.Data.Sqlite and ASP.NET Core.
+- If the required server is unavailable, say so explicitly rather than assuming API behavior. Do not invent internal rules. Continue only with work that does not depend on the missing source.
+- Do not send internal table names, rules, code, or credentials to Microsoft Learn or Context7.
+
 ## Data access
 
 - Get connections from `ShippingDatabase`. Do not build connection strings in pages or services.

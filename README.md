@@ -85,3 +85,11 @@ GlobomanticsShipping.Tests/    tests, mirroring the app's folders
 
 The Providers page shows every code the app understands. It also lists tracking codes
 that the app received but cannot translate.
+
+The shipment details page includes a read-only Delivery exceptions panel. It shows
+unresolved delivery problems, most urgent first, with the recommended next action
+supplied by Operations. Problems with the same urgency are shown newest first.
+Only Operations can record a resolution; tracking status does not resolve a problem.
+When no open problems exist, the panel says "No unresolved delivery problems."
+If problem information cannot be loaded, it shows an unavailable message instead,
+while shipment details and tracking remain visible.

@@ -25,9 +25,16 @@ public sealed class ShippingDatabase
 
     public string ConnectionString { get; }
 
-    public SqliteConnection Open()
+    public SqliteConnection Open() => Open(ConnectionString);
+
+    public SqliteConnection OpenReadOnly() => Open(new SqliteConnectionStringBuilder(ConnectionString)
     {
-        var connection = new SqliteConnection(ConnectionString);
+        Mode = SqliteOpenMode.ReadOnly,
+    }.ToString());
+
+    private static SqliteConnection Open(string connectionString)
+    {
+        var connection = new SqliteConnection(connectionString);
         try
         {
             connection.Open();

@@ -192,13 +192,13 @@ public class ShipmentNavigationTests : IDisposable
     }
 
     [Fact]
-    public async Task DetailsPageShowsTrackingWithoutAnExceptionsPanel()
+    public async Task DetailsPageShowsTrackingAlongsideExceptionsPanel()
     {
         var html = await _client.GetStringAsync("/shipments/GBL-104211");
 
         Assert.Contains("GBL-104211", html);
         Assert.Contains("Tracking", html);
-        Assert.DoesNotContain("Delivery exceptions", html, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Delivery exceptions", html);
         Assert.DoesNotContain("No unresolved delivery problems.", html);
     }
 
