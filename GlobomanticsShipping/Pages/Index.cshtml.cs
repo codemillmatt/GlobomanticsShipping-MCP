@@ -31,6 +31,7 @@ public class IndexModel(ShipmentStore store, ProviderDirectory providers, TimePr
         Now = time.GetUtcNow();
 
         var forProvider = store.All()
+            .Where(s => providers.Find(s.ProviderId) is not null)
             .Where(s => string.IsNullOrEmpty(Provider) || s.ProviderId == Provider)
             .Select(providers.Describe)
             .ToList();

@@ -4,9 +4,11 @@ using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
-public class HarborPostTrackingStatusesTests
+public class HarborPostTrackingStatusesTests : IDisposable
 {
-    private readonly Provider _provider = TestDatabase.Shared.Provider("harbor-post");
+    private readonly TestDatabase _database = new();
+    private Provider _provider => _database.Provider("harbor-post");
+    public void Dispose() => _database.Dispose();
 
     [Theory]
     [InlineData("PRE_ADVICE", ShipmentStatus.Booked)]

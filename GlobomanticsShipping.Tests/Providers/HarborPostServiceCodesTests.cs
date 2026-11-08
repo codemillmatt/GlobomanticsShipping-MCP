@@ -4,9 +4,11 @@ using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
-public class HarborPostServiceCodesTests
+public class HarborPostServiceCodesTests : IDisposable
 {
-    private readonly Provider _provider = TestDatabase.Shared.Provider("harbor-post");
+    private readonly TestDatabase _database = new();
+    private Provider _provider => _database.Provider("harbor-post");
+    public void Dispose() => _database.Dispose();
 
     [Theory]
     [InlineData("HP-ECO", "Harbor Economy", ServiceLevel.Economy, 4)]

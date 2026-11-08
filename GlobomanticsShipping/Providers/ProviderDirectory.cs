@@ -8,6 +8,14 @@ namespace GlobomanticsShipping.Providers;
 /// </summary>
 public sealed class ProviderDirectory
 {
+    private static readonly IReadOnlyDictionary<string, string> SupportedProviders =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["harbor-post"] = "Harbor Post",
+            ["greyvall-couriers"] = "Greyvall Couriers",
+            ["havsgren-lines"] = "Havsgren Lines",
+        };
+
     private readonly IReadOnlyList<Provider> _providers;
 
     public ProviderDirectory(ShippingDatabase database)
@@ -85,9 +93,14 @@ public sealed class ProviderDirectory
             while (reader.Read())
             {
                 var id = reader.GetString(0);
+                if (!SupportedProviders.TryGetValue(id, out var displayName))
+                {
+                    continue;
+                }
+
                 providers.Add(new Provider(
                     id,
-                    reader.GetString(1),
+                    displayName,
                     services.GetValueOrDefault(id) ?? [],
                     mappings.GetValueOrDefault(id) ?? new Dictionary<string, ShipmentStatus>(StringComparer.OrdinalIgnoreCase)));
             }

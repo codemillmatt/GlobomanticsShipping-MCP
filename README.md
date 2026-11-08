@@ -1,38 +1,65 @@
 # Globomantics Shipping
 
-Globomantics Shipping books parcels with several delivery providers and shows where each one is.
+Globomantics Shipping books parcels with Harbor Post, Greyvall Couriers, and Havsgren Lines
+and shows their progress.
+The app uses a SQLite operations database supplied by IT.
 
-Every provider uses its own codes. Harbor Post says `OUT_FOR_DELIVERY`, Greyvall Couriers says `OFD`. Globomantics Shipping translates each provider's service and tracking codes into its own service levels and statuses. The operations database holds those translations, so a new provider or a new code is a data change, not a code change.
+Each provider uses its own codes. Harbor Post says `OUT_FOR_DELIVERY`;
+Greyvall Couriers says `OFD`. The app translates provider service and tracking
+codes into its own service levels and statuses. The database holds these translations.
 
 ## Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- The database template and metadata files from IT
+
+## Set up the database
+
+1. Get these two files from IT:
+   - `globomantics-operations-template.db`
+   - `globomantics-operations-template.json`
+2. Create a `.globomantics-shipping` folder in your home folder.
+3. Put both files in that folder. Keep them unchanged: the tests use them.
+4. Copy `globomantics-operations-template.db` in the same folder. Name the copy `globomantics-operations.db`.
+
+On macOS or Linux, you can use the commands below. First, set `SOURCE_DIR` to the
+folder that contains the two files from IT. These commands do not overwrite existing files.
+If a destination file already exists, check it before you continue.
+
+```bash
+SOURCE_DIR="/path/to/files/from-it"
+mkdir -p "$HOME/.globomantics-shipping"
+cp -n "$SOURCE_DIR/globomantics-operations-template.db" "$HOME/.globomantics-shipping/globomantics-operations-template.db"
+cp -n "$SOURCE_DIR/globomantics-operations-template.json" "$HOME/.globomantics-shipping/globomantics-operations-template.json"
+cp -n "$HOME/.globomantics-shipping/globomantics-operations-template.db" "$HOME/.globomantics-shipping/globomantics-operations.db"
+```
+
+The default working database is `~/.globomantics-shipping/globomantics-operations.db`.
+On Windows, `~` means your user profile folder. You can also set `Operations:DatabasePath`
+to an absolute path, a path starting with `~/`, or a path relative to the app content root.
+The app opens the working copy. It does not create or replace a missing database.
+
+To reset the working data, stop the app. Save a copy of `globomantics-operations.db`
+if you need its bookings. Then replace only that working file with a new copy of the
+template, named `globomantics-operations.db`. Do not change the template or its JSON file.
+
+If an older copy of the app made `GlobomanticsShipping/Data/globomantics-operations.db`,
+stop the app and any other process that uses that file. Move it outside the repository
+to preserve its data. Do not overwrite another file. If SQLite left `-wal` or `-shm`
+files, keep them with that database or ask IT for help before you move it.
+
+The database schema and seed scripts are not in this repository. For schema details,
+use the internal MCP server. See [database notes](GlobomanticsShipping/Data/README.md).
 
 ## Run the app
+
+After you set up the database, run:
 
 ```bash
 dotnet run --project GlobomanticsShipping
 ```
 
-Then open http://localhost:5080.
-
-## Operations database
-
-The app stores providers, shipments, tracking events, and delivery problems in a SQLite database.
-The `Operations:DatabasePath` setting gives its location. The path is relative to the app's content root.
-
-If the database file does not exist, the app creates it when it starts.
-It runs `Data/schema.sql` and then `Data/seed.sql`.
-The seed data gives a local copy realistic shipments, with times relative to the moment the database is created.
-Bookings you make are kept when you restart the app.
-
-To start again with fresh data, stop the app and delete the database file:
-
-```bash
-rm GlobomanticsShipping/Data/globomantics-operations.db
-```
-
-The database file is not in source control. Read the [database notes](GlobomanticsShipping/Data/README.md) for the tables.
+Then open http://localhost:5080. Bookings remain in the working database when you restart the app.
 
 ## Run the tests
 
@@ -40,17 +67,21 @@ The database file is not in source control. Read the [database notes](Globomanti
 dotnet test GlobomanticsShipping.slnx
 ```
 
-Each test creates its own temporary database. The tests do not touch your local database file.
+Each test uses a separate temporary copy of the template. Tests do not change the template
+or the working database. They read the seed time from the JSON file. If the template is
+elsewhere, set `GLOBOMANTICS_TEST_DATABASE` to its absolute path. Its matching JSON file
+must be in the same folder and have the same name, with `.json` instead of `.db`.
 
 ## Project structure
 
-```
+```text
 GlobomanticsShipping/
-  Data/               schema, seed data, and database creation
-  Providers/          providers and their service and tracking codes
-  Shipments/          shipments, statuses, and the shipment store
+  Data/               database connection code
+  Providers/          provider service and tracking code logic
+  Shipments/          shipment logic and storage
   Pages/              the Razor Pages UI
 GlobomanticsShipping.Tests/    tests, mirroring the app's folders
 ```
 
-The Providers page shows every code Globomantics Shipping understands and lists tracking codes it has received but cannot translate.
+The Providers page shows every code the app understands. It also lists tracking codes
+that the app received but cannot translate.

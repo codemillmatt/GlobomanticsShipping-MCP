@@ -22,7 +22,7 @@ public class DetailsModel(ShipmentStore store, ProviderDirectory providers) : Pa
 
     public IActionResult OnGet(string reference)
     {
-        if (store.Find(reference) is not { } shipment)
+        if (store.Find(reference) is not { } shipment || providers.Find(shipment.ProviderId) is null)
         {
             return NotFound();
         }

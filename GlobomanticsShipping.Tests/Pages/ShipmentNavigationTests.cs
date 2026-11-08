@@ -4,30 +4,103 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.WebUtilities;
 using GlobomanticsShipping.Pages;
 using GlobomanticsShipping.Tests.Support;
+using Microsoft.Data.Sqlite;
 
 namespace GlobomanticsShipping.Tests.Pages;
 
-public class ShipmentNavigationTests : IClassFixture<TestAppFactory>
+public class ShipmentNavigationTests : IDisposable
 {
+    private readonly TestAppFactory _factory = new();
     private readonly HttpClient _client;
 
-    public ShipmentNavigationTests(TestAppFactory factory)
+    public ShipmentNavigationTests()
     {
-        _client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        _client = _factory.CreateClient(new WebApplicationFactoryClientOptions
         {
             BaseAddress = new Uri("https://localhost"),
         });
     }
 
+    public void Dispose()
+    {
+        _client.Dispose();
+        _factory.Dispose();
+    }
+
     [Fact]
-    public void DatabaseIsCreatedOnStartupBeforeTheFirstRequest()
+    public void ExistingDatabaseIsOpenedOnStartupBeforeTheFirstRequest()
     {
         using var factory = new TestAppFactory();
-        Assert.False(File.Exists(factory.DatabasePath));
+        Assert.True(File.Exists(factory.DatabasePath));
 
         _ = factory.Server;
 
         Assert.True(File.Exists(factory.DatabasePath));
+    }
+
+    [Fact]
+    public void MissingDatabaseFailsAtStartupWithoutCreatingIt()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"missing-operations-{Guid.NewGuid():N}.db");
+        using var factory = new TestAppFactory(path);
+        var error = Assert.Throws<InvalidOperationException>(() => factory.Server);
+        Assert.Contains(path, error.Message);
+        Assert.Contains("README.md", error.Message);
+        Assert.False(File.Exists(path));
+    }
+
+    [Fact]
+    public void InvalidDatabaseFailsAtStartupWithoutReplacingIt()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"invalid-operations-{Guid.NewGuid():N}.db");
+        File.WriteAllText(path, "not a database");
+        try
+        {
+            using var factory = new TestAppFactory(path);
+            var error = Assert.Throws<InvalidOperationException>(() => factory.Server);
+            Assert.Contains(path, error.Message);
+            Assert.Contains("README.md", error.Message);
+            Assert.Equal("not a database", File.ReadAllText(path));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void IncompatibleDatabaseVersionFailsAtStartupWithoutReplacingIt()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"incompatible-operations-{Guid.NewGuid():N}.db");
+        try
+        {
+            using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+            {
+                DataSource = path,
+                Mode = SqliteOpenMode.ReadWriteCreate,
+                Pooling = false,
+            }.ToString()))
+            {
+                connection.Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = "PRAGMA user_version = 2";
+                command.ExecuteNonQuery();
+            }
+
+            var original = File.ReadAllBytes(path);
+            using var factory = new TestAppFactory(path);
+            var error = Assert.Throws<InvalidOperationException>(() => factory.Server);
+            Assert.Contains(path, error.Message);
+            Assert.Contains("README.md", error.Message);
+            Assert.Contains("version is 2", error.Message);
+            Assert.Contains("requires version 1", error.Message);
+            Assert.Contains("version is 2", error.InnerException!.Message);
+            Assert.Equal(original, File.ReadAllBytes(path));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Theory]
@@ -48,7 +121,7 @@ public class ShipmentNavigationTests : IClassFixture<TestAppFactory>
 
     public static IEnumerable<object?[]> Filters =>
         from view in IndexModel.Views
-        from provider in new[] { null, "harbor-post", "swiftline", "havsgren-lines" }
+        from provider in new[] { null, "harbor-post", "greyvall-couriers", "havsgren-lines" }
         select new object?[] { view.Key, provider };
 
     [Theory]

@@ -1,34 +1,20 @@
 # Operations database
 
-The operations database is a SQLite file. Its default location is `Data/globomantics-operations.db`, set by `Operations:DatabasePath` in `appsettings.json`.
+IT supplies the SQLite database. This repository does not contain its schema or seed scripts.
+Use the internal MCP server for schema details.
 
-| File | Purpose |
-|---|---|
-| `schema.sql` | Creates every table and index. |
-| `seed.sql` | Loads providers, their codes, exception playbooks, and starting shipments for a local copy. |
-| `ShippingDatabase.cs` | Opens connections and creates the file from the two scripts when it is missing. |
+Put `globomantics-operations-template.db` and `globomantics-operations-template.json`
+in `~/.globomantics-shipping`. Keep both files unchanged. Copy the template database to
+`globomantics-operations.db` in the same folder. The app opens that working copy.
+It does not create or replace it. Bookings remain in the working copy when the app restarts.
 
-## Tables
+`Operations:DatabasePath` selects the working database. It accepts an absolute path,
+a path starting with `~/`, or a path relative to the app content root.
+`ShippingDatabase.cs` opens connections and checks the file at startup.
 
-| Table | Contents |
-|---|---|
-| `providers` | Delivery providers we book with. |
-| `provider_services` | The services each provider offers, with our service level and transit days. |
-| `provider_status_mappings` | Each provider tracking code and the Globomantics Shipping status it means. |
-| `shipments` | Booked shipments. References use the format `GBL-` followed by six digits. |
-| `tracking_events` | Tracking updates exactly as the provider sent them. |
-| `exception_playbooks` | Each type of delivery problem, its priority, and the recommended action from Operations. |
-| `delivery_exceptions` | Delivery problems reported for shipments. A problem is open until it has a resolved time. |
+To reset the working copy, stop the app. Save a copy if you need its data. Replace it
+with a new copy of the template named `globomantics-operations.db`. Do not overwrite
+the template or its metadata. The tests use temporary copies of the template, not the
+working database. See the [main README](../../README.md) for setup and test instructions.
 
-All times are UTC text in the format `yyyy-MM-ddTHH:mm:ss.fffZ`.
-Weights are whole grams.
-Every connection turns on foreign keys.
-
-## Changing the schema
-
-1. Change `schema.sql` and, if needed, `seed.sql`.
-2. Increase `PRAGMA user_version` at the top of `schema.sql`.
-3. Delete your local database file so the app creates it again.
-4. Run the tests.
-
-The app does not migrate an existing file.
+Coordinate database changes with IT. The app does not migrate an existing database.

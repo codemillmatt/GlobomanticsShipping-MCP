@@ -1,11 +1,14 @@
 using GlobomanticsShipping.Tests.Support;
+using GlobomanticsShipping.Data;
 using Microsoft.Data.Sqlite;
 
 namespace GlobomanticsShipping.Tests.Shipments;
 
-public class OperationsDatabaseTests
+public class OperationsDatabaseTests : IDisposable
 {
-    private static readonly TestDatabase Database = TestDatabase.Shared;
+    private readonly TestDatabase Database = new();
+
+    public void Dispose() => Database.Dispose();
 
     [Fact]
     public void NewDatabaseIsConsistent()
@@ -79,7 +82,7 @@ public class OperationsDatabaseTests
         using var command = connection.CreateCommand();
         command.CommandText = "SELECT MAX(booked_at_utc) FROM shipments";
 
-        Assert.Equal("2026-10-09T10:00:00.000Z", command.ExecuteScalar());
+        Assert.Equal(ShippingDatabase.FormatTimestamp(Database.Time.GetUtcNow().AddHours(-2)), command.ExecuteScalar());
     }
 
     [Fact]
@@ -99,8 +102,41 @@ public class OperationsDatabaseTests
         using var database = new TestDatabase();
         var booked = database.CreateStore().Book("harbor-post", "HP-ECO", new("Ava Hall", "Example Street 103", "000 00", "Stockholm"), 1m);
 
-        database.Database.EnsureCreated(new FixedTimeProvider(TestDatabase.Now.AddDays(1)));
+        database.Database.Validate();
 
         Assert.NotNull(database.CreateStore().Find(booked.Reference));
+    }
+
+    [Fact]
+    public void SeparateCopiesDoNotShareBookings()
+    {
+        using var other = new TestDatabase();
+        var booked = Database.CreateStore().Book("harbor-post", "HP-ECO", new("Ava Hall", "Example Street 103", "000 00", "Stockholm"), 1m);
+
+        Assert.NotNull(Database.CreateStore().Find(booked.Reference));
+        Assert.Null(other.CreateStore().Find(booked.Reference));
+        Assert.Equal(Database.Time.GetUtcNow(), other.Time.GetUtcNow());
+    }
+
+    [Fact]
+    public void HomePathIsResolvedAgainstUserProfile()
+    {
+        var expected = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            ".globomantics-shipping", "globomantics-operations.db");
+        Assert.Equal(expected, ShippingDatabase.ResolvePath("~/.globomantics-shipping/globomantics-operations.db", Path.GetTempPath()));
+    }
+
+    [Fact]
+    public void RelativePathIsResolvedAgainstContentRoot()
+    {
+        var root = Path.GetTempPath();
+        Assert.Equal(Path.GetFullPath("data/operations.db", root), ShippingDatabase.ResolvePath("data/operations.db", root));
+    }
+
+    [Fact]
+    public void AbsolutePathIsPreserved()
+    {
+        var path = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "operations.db"));
+        Assert.Equal(path, ShippingDatabase.ResolvePath(path, Path.GetTempPath()));
     }
 }

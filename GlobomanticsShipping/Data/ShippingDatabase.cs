@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 namespace GlobomanticsShipping.Data;
 
 /// <summary>
-/// The operations database. Creates the file from the embedded schema and seed scripts when it does not exist.
+/// Opens the externally supplied operations database.
 /// </summary>
 public sealed class ShippingDatabase
 {
@@ -28,46 +28,62 @@ public sealed class ShippingDatabase
     public SqliteConnection Open()
     {
         var connection = new SqliteConnection(ConnectionString);
-        connection.Open();
-        return connection;
-    }
-
-    public void EnsureCreated(TimeProvider time)
-    {
-        if (File.Exists(FilePath))
-        {
-            return;
-        }
-
-        var directory = Path.GetDirectoryName(Path.GetFullPath(FilePath))!;
-        Directory.CreateDirectory(directory);
-        var pending = Path.Combine(directory, $".{Path.GetFileName(FilePath)}.{Guid.NewGuid():N}.tmp");
-
         try
         {
-            using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+            connection.Open();
+            return connection;
+        }
+        catch
+        {
+            connection.Dispose();
+            throw;
+        }
+    }
+
+    public static string ResolvePath(string path, string contentRoot)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (path.StartsWith("~/", StringComparison.Ordinal) || path.StartsWith("~\\", StringComparison.Ordinal))
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (string.IsNullOrEmpty(home))
             {
-                DataSource = pending,
-                Mode = SqliteOpenMode.ReadWriteCreate,
-                ForeignKeys = true,
-                Pooling = false,
-            }.ToString()))
-            {
-                connection.Open();
-                using var transaction = connection.BeginTransaction();
-                using var command = connection.CreateCommand();
-                command.Transaction = transaction;
-                command.CommandText = ReadScript("schema.sql") + "\n" + ReadScript("seed.sql");
-                command.Parameters.AddWithValue("$now", FormatTimestamp(time.GetUtcNow()));
-                command.ExecuteNonQuery();
-                transaction.Commit();
+                throw new InvalidOperationException("Cannot find the home folder for Operations:DatabasePath.");
             }
 
-            File.Move(pending, FilePath, overwrite: false);
+            path = Path.Combine(home, path[2..]);
         }
-        finally
+
+        return Path.GetFullPath(path, contentRoot);
+    }
+
+    public void Validate()
+    {
+        try
         {
-            File.Delete(pending);
+            using (var stream = File.OpenRead(FilePath))
+            {
+                Span<byte> header = stackalloc byte[16];
+                if (stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false) != header.Length
+                    || !header.SequenceEqual("SQLite format 3\0"u8))
+                {
+                    throw new InvalidDataException("The file does not have a SQLite database header.");
+                }
+            }
+
+            using var connection = Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA user_version";
+            var version = (long)command.ExecuteScalar()!;
+            if (version != 1)
+            {
+                throw new InvalidDataException($"The database version is {version}. This app requires version 1.");
+            }
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or SqliteException)
+        {
+            throw new InvalidOperationException(
+                $"Cannot open the operations database at '{FilePath}': {ex.Message} Obtain the database files and set up a working copy as described in README.md. The app does not create the database.", ex);
         }
     }
 
@@ -77,11 +93,4 @@ public sealed class ShippingDatabase
     public static DateTimeOffset ParseTimestamp(string value) =>
         DateTimeOffset.ParseExact(value, TimestampFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
 
-    private static string ReadScript(string name)
-    {
-        using var stream = typeof(ShippingDatabase).Assembly.GetManifestResourceStream($"GlobomanticsShipping.Data.{name}")
-            ?? throw new InvalidOperationException($"The embedded script '{name}' is missing.");
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
-    }
 }

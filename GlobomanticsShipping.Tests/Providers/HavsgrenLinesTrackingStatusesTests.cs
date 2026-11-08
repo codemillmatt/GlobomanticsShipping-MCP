@@ -4,9 +4,11 @@ using GlobomanticsShipping.Tests.Support;
 
 namespace GlobomanticsShipping.Tests.Providers;
 
-public class HavsgrenLinesTrackingStatusesTests
+public class HavsgrenLinesTrackingStatusesTests : IDisposable
 {
-    private readonly Provider _provider = TestDatabase.Shared.Provider("havsgren-lines");
+    private readonly TestDatabase _database = new();
+    private Provider _provider => _database.Provider("havsgren-lines");
+    public void Dispose() => _database.Dispose();
 
     [Theory]
     [InlineData("MANIFESTED", ShipmentStatus.Booked)]

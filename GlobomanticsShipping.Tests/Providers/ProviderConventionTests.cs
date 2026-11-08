@@ -5,16 +5,20 @@ using GlobomanticsShipping.Tests.Support;
 namespace GlobomanticsShipping.Tests.Providers;
 
 /// <summary>
-/// Rules every provider in the operations database must follow. New providers are picked up automatically.
+/// Rules every supported provider in the operations database must follow.
 /// </summary>
-public class ProviderConventionTests
+public class ProviderConventionTests : IDisposable
 {
-    private static readonly IReadOnlyList<Provider> AllProviders = TestDatabase.Shared.CreateProviders().All;
+    private readonly TestDatabase _database = new();
+    private IReadOnlyList<Provider> AllProviders => _database.CreateProviders().All;
+
+    public void Dispose() => _database.Dispose();
 
     public static TheoryData<string> ProviderIds()
     {
         var ids = new TheoryData<string>();
-        foreach (var provider in AllProviders)
+        using var database = new TestDatabase();
+        foreach (var provider in database.CreateProviders().All)
         {
             ids.Add(provider.ProviderId);
         }
@@ -28,6 +32,14 @@ public class ProviderConventionTests
         var ids = AllProviders.Select(p => p.ProviderId).ToList();
 
         Assert.Equal(ids.Count, ids.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public void OnlySupportedProvidersAreListed()
+    {
+        var supportedIds = new[] { "harbor-post", "greyvall-couriers", "havsgren-lines" };
+
+        Assert.All(AllProviders, provider => Assert.Contains(provider.ProviderId, supportedIds, StringComparer.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -64,5 +76,5 @@ public class ProviderConventionTests
         Assert.DoesNotContain(ShipmentStatus.Unknown, Find(providerId).TrackingStatuses.Values);
     }
 
-    private static Provider Find(string providerId) => AllProviders.Single(p => p.ProviderId == providerId);
+    private Provider Find(string providerId) => AllProviders.Single(p => p.ProviderId == providerId);
 }

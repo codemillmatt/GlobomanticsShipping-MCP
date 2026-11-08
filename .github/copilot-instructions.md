@@ -13,7 +13,8 @@
 - Keep SQL in service classes. Page models call services. Razor views never query the database.
 - A feature that only reads data can open a read-only connection.
 - Store times as UTC text in the format `yyyy-MM-ddTHH:mm:ss.fffZ`. Use `ShippingDatabase.FormatTimestamp` and `ParseTimestamp`.
-- Schema changes go in `Data/schema.sql`. Increase `PRAGMA user_version` when you change it.
+- The database and its schema are supplied by IT outside this repository. Coordinate schema changes with IT.
+- The app must not create or replace the database. See the root README for setup and reset steps.
 
 ## Code conventions
 
@@ -26,4 +27,5 @@
 
 - Add tests for every new service and page behavior.
 - Use `TestDatabase` for a fresh temporary database and `TestAppFactory` for page tests.
+- Tests copy the external template and read its seed time from the matching JSON metadata. Set `GLOBOMANTICS_TEST_DATABASE` to an absolute template path when needed.
 - Run `dotnet test GlobomanticsShipping.slnx` before you finish.

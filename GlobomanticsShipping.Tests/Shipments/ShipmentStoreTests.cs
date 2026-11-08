@@ -6,9 +6,8 @@ namespace GlobomanticsShipping.Tests.Shipments;
 
 public sealed class ShipmentStoreTests : IDisposable
 {
-    private static readonly DateTimeOffset Now = TestDatabase.Now;
-
     private readonly TestDatabase _database = new();
+    private DateTimeOffset Now => _database.Time.GetUtcNow();
     private readonly ShipmentStore _store;
     private readonly ProviderDirectory _providers;
 
@@ -25,7 +24,7 @@ public sealed class ShipmentStoreTests : IDisposable
     {
         var highest = _store.All().Max(s => s.Reference);
 
-        var shipment = _store.Book("swiftline", "GC-ND", new("Ava Hall", "Example Street 100", "000 00", "Stockholm"), 1.5m);
+        var shipment = _store.Book("harbor-post", "HP-ECO", new("Ava Hall", "Example Street 100", "000 00", "Stockholm"), 1.5m);
 
         Assert.True(string.CompareOrdinal(shipment.Reference, highest) > 0);
         Assert.Equal("GBL-104214", shipment.Reference);
@@ -98,12 +97,6 @@ public sealed class ShipmentStoreTests : IDisposable
         Assert.Equal(Now.AddHours(-4), shipment.BookedAt);
         Assert.Equal([new TrackingEvent(Now.AddHours(-3), "PRE_ADVICE", "Gothenburg")], shipment.Events);
         Assert.Equal(ShipmentStatus.Booked, overview.Status);
-    }
-
-    [Fact]
-    public void EverySampleShipmentHasARegisteredProvider()
-    {
-        Assert.All(_store.All(), s => Assert.NotNull(_providers.Find(s.ProviderId)));
     }
 
     [Fact]
