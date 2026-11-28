@@ -1,5 +1,21 @@
 # Globomantics Shipping
 
+> [!IMPORTANT]
+> This repository is the demo app for the
+> [GitHub Copilot in Practice](https://github.com/codemillmatt/github-copilot-in-practice) course.
+> Change it only as part of that course. Do not send pull requests or other updates
+> that are not for the course.
+
+## Quick start
+
+1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+2. Set up the database. See [Set up the database](#set-up-the-database).
+3. Run the app: `dotnet run --project GlobomanticsShipping`
+4. Open http://localhost:5080.
+5. Run the tests: `dotnet test GlobomanticsShipping.slnx`
+
+## About the app
+
 Globomantics Shipping books parcels with Harbor Post, Greyvall Couriers, and Havsgren Lines
 and shows their progress.
 The app uses a SQLite operations database supplied by IT.
