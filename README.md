@@ -6,6 +6,9 @@
 > Change it only as part of that course. Do not send pull requests or other updates
 > that are not for the course.
 
+The [Copilot team guidance](.github/README.md) is a completed course artifact. It
+shows team members how to use Copilot and is intentionally kept as course material.
+
 ## Quick start
 
 1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download).
