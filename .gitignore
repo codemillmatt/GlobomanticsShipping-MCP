@@ -486,3 +486,6 @@ $RECYCLE.BIN/
 GlobomanticsShipping/Data/*.db
 GlobomanticsShipping/Data/*.db-*
 GlobomanticsShipping/Data/.*.tmp
+
+# The prebuilt internal MCP server package that learners use as a local NuGet source
+!globomantics-it/nuget/*.nupkg

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Globomantics.InternalMcp.Tests/Globomantics.InternalMcp.Tests.csproj" />
+  <Project Path="Globomantics.InternalMcp/Globomantics.InternalMcp.csproj" />
+</Solution>
