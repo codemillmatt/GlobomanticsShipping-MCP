@@ -13,34 +13,34 @@ MCP or walk through the demos. That's what the course is for, so go watch it!
 > [!NOTE]
 > Globomantics, its delivery providers, its people, and all of its data are made up for the course.
 
-## Follow along with the course
+<a id="follow-along-with-the-course"></a>
 
-The repo has two branches:
+## Branches
 
-| Branch | What it holds |
-|---|---|
-| [`course-start`](https://github.com/codemillmatt/GlobomanticsShipping-MCP/tree/course-start) | The app the way it looks at the **start** of the course. It reads the SQLite database, but there's no `.github/mcp.json` and no Delivery exceptions panel yet. Start here if you want to follow along. |
-| `main` | The app the way it looks at the **end** of the course, with everything the demos add. Use it to compare your work or to look around without building anything. |
+To start where the course starts, clone the repo and switch branches:
 
-To follow along:
+```bash
+git clone https://github.com/codemillmatt/GlobomanticsShipping-MCP.git && cd GlobomanticsShipping-MCP && git switch course-start
+```
 
-1. Clone the repo and switch to the starting point:
+### [`course-start`](https://github.com/codemillmatt/GlobomanticsShipping-MCP/tree/course-start)
 
-   ```bash
-   git clone https://github.com/codemillmatt/GlobomanticsShipping-MCP.git
-   cd GlobomanticsShipping-MCP
-   git switch course-start
-   ```
+The app at the **start** of the course:
 
-2. Set up the database and the internal MCP server package. The steps under
-   [What you need](#what-you-need), [Run the app](#run-the-app) and
-   [Make the package available to `dnx`](#make-the-package-available-to-dnx) work the same on both
-   branches. You only need to do them once.
-3. Watch the course and work along clip by clip. Each clip picks up where the one before it left off.
+- The Globomantics Shipping app: shipments list, shipment details with the tracking timeline, booking form and providers page
+- Shipments, providers and tracking events read from the SQLite database
+- `.github/copilot-instructions.md` with the team's coding conventions
+- `globomantics-it/` with the database template and the internal MCP server package
+- No `.github/mcp.json` and no Delivery exceptions panel yet
 
-Copilot doesn't write the same code twice, so your version of the feature won't match `main` line for
-line. That's expected. To compare, commit your work and run `git diff main`, or switch to `main` to
-see the finished app. The database lives outside the repo, so switching branches doesn't touch it.
+### [`main`](https://github.com/codemillmatt/GlobomanticsShipping-MCP/tree/main)
+
+The app at the **end** of the course. Everything in `course-start`, plus:
+
+- The Delivery exceptions panel on the shipment details page
+- `.github/mcp.json` with the internal Globomantics server, Microsoft Learn and Context7
+- MCP guidance in `.github/copilot-instructions.md`
+- `.github/README.md`, the team's MCP setup guide
 
 ## What's in this repo
 
