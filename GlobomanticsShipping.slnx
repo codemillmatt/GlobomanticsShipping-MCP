@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GlobomanticsShipping/GlobomanticsShipping.csproj" />
+  <Project Path="GlobomanticsShipping.Tests/GlobomanticsShipping.Tests.csproj" />
+</Solution>
