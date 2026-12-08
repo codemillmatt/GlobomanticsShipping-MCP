@@ -67,17 +67,17 @@ line up with the files in this repo.
 | Clip | What to look at in this repo |
 |---|---|
 | Identify the tools a development task needs | The shipments on the **Needs attention** tab, and the delivery problems in the database |
-| Install and use documentation servers | Nothing in the repo. Microsoft Learn and Context7 get installed in the GitHub Copilot app itself |
-| Configure the internal MCP server | `.github/mcp.json` and the `globomantics-internal` entry in it |
+| Install and use a 3rd party MCP server | Nothing in the repo. Microsoft Learn and Context7 get installed in the GitHub Copilot app itself |
+| Configure an internal MCP server | `.github/mcp.json` and the `globomantics-internal` entry in it |
 | Fix an MCP connection problem | The same `globomantics-internal` entry in `.github/mcp.json` |
 
 ### Module 2: Build and share an MCP-powered workflow
 
 | Clip | What to look at in this repo |
 |---|---|
-| Build and verify | The Delivery exceptions panel: `Pages/Shipments/Details.cshtml`, `Shipments/DeliveryException.cs`, `Shipments/DeliveryExceptionStore.cs`, and their tests |
-| Share the MCP setup | `.github/mcp.json` (all three servers), `.github/copilot-instructions.md`, and `.github/README.md` |
-| Verify the shared setup | The same three files, as a brand new teammate gets them |
+| Build a feature using MCP servers | The Delivery exceptions panel: `Pages/Shipments/Details.cshtml`, `Shipments/DeliveryException.cs`, `Shipments/DeliveryExceptionStore.cs`, and their tests |
+| Version the team's MCP configuration | `.github/mcp.json` (all three servers), `.github/copilot-instructions.md`, and `.github/README.md` |
+| Reproduce an existing MCP setup in a fresh environment | The same three files, as a brand new teammate gets them |
 
 These shipments in the sample data are good ones to look at in the Delivery exceptions panel:
 
@@ -204,6 +204,13 @@ then look at the tool call and its result.
 The same file also defines the Microsoft Learn and Context7 servers from the course. Those are
 hosted servers, so there's nothing to install for them. Context7 might ask you to sign in.
 
+If you've already added Microsoft Learn or Context7 to the GitHub Copilot app yourself, that's fine.
+The definitions in `.github/mcp.json` take precedence for this repo.
+
+The course also uses the Playwright MCP server to check the finished feature in a browser. It
+isn't in `.github/mcp.json`, so add it in the GitHub Copilot app if you want to follow along with
+that part.
+
 ### If the server doesn't start
 
 - Run `dotnet nuget list source` and check that `globomantics-internal` is there and points at the
@@ -211,6 +218,9 @@ hosted servers, so there's nothing to install for them. Context7 might ask you t
 - Check that `dnx` runs in a terminal. If it doesn't, the GitHub Copilot app can't find it either.
 - Check the package name and version in `.github/mcp.json`. They need to read exactly
   `Globomantics.InternalMcp@1.0.1`.
+- In the GitHub Copilot app, open the repo's settings and scroll to the MCP servers section.
+  `globomantics-internal` shows a green check when it's running and an X when it isn't. Hover
+  over the X to see the error.
 
 ### Build the server yourself
 
