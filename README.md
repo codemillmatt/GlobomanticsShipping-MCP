@@ -13,15 +13,44 @@ MCP or walk through the demos. That's what the course is for, so go watch it!
 > [!NOTE]
 > Globomantics, its delivery providers, its people, and all of its data are made up for the course.
 
+## Follow along with the course
+
+The repo has two branches:
+
+| Branch | What it holds |
+|---|---|
+| [`course-start`](https://github.com/codemillmatt/GlobomanticsShipping-MCP/tree/course-start) | The app the way it looks at the **start** of the course. It reads the SQLite database, but there's no `.github/mcp.json` and no Delivery exceptions panel yet. Start here if you want to follow along. |
+| `main` | The app the way it looks at the **end** of the course, with everything the demos add. Use it to compare your work or to look around without building anything. |
+
+To follow along:
+
+1. Clone the repo and switch to the starting point:
+
+   ```bash
+   git clone https://github.com/codemillmatt/GlobomanticsShipping-MCP.git
+   cd GlobomanticsShipping-MCP
+   git switch course-start
+   ```
+
+2. Set up the database and the internal MCP server package. The steps under
+   [What you need](#what-you-need), [Run the app](#run-the-app) and
+   [Make the package available to `dnx`](#make-the-package-available-to-dnx) work the same on both
+   branches. You only need to do them once.
+3. Watch the course and work along clip by clip. Each clip picks up where the one before it left off.
+
+Copilot doesn't write the same code twice, so your version of the feature won't match `main` line for
+line. That's expected. To compare, commit your work and run `git diff main`, or switch to `main` to
+see the finished app. The database lives outside the repo, so switching branches doesn't touch it.
+
 ## What's in this repo
 
 ```text
 GlobomanticsShipping/            the Razor Pages app
 GlobomanticsShipping.Tests/      the app's tests
 .github/
-  mcp.json                       the team's MCP server configuration
+  mcp.json                       the team's MCP server configuration (added in the course)
   copilot-instructions.md        instructions Copilot follows in this repo
-  README.md                      the team's MCP setup guide
+  README.md                      the team's MCP setup guide (added in the course)
 globomantics-it/                 everything "IT" hands to developers
   database/                      the SQLite database template and its metadata
   nuget/                         the internal MCP server, packaged and ready to run
@@ -59,8 +88,8 @@ The rest of the app code is organized like this:
 
 ## Where things are in the course
 
-This repo shows the app the way it looks at the **end** of the course. Here's how the course clips
-line up with the files in this repo.
+The first clip starts from `course-start` and the last clip ends at `main`. Here's where each clip's
+work shows up in `main`.
 
 ### Module 1: Connect Copilot to development tools
 
@@ -186,7 +215,8 @@ move it, run `dotnet nuget remove source globomantics-internal` and add the sour
 
 ### Connect it to GitHub Copilot
 
-There's nothing else to set up. `.github/mcp.json` already has the entry:
+On `main`, `.github/mcp.json` already has this entry. On `course-start` there's no `mcp.json` yet,
+because adding it is part of the course. The finished entry looks like this:
 
 ```json
 "globomantics-internal": {
