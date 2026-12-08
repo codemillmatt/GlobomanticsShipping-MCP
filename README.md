@@ -40,7 +40,7 @@ The app at the **end** of the course. Everything in `course-start`, plus:
 - The Delivery exceptions panel on the shipment details page
 - `.github/mcp.json` with the internal Globomantics server, Microsoft Learn and Context7
 - MCP guidance in `.github/copilot-instructions.md`
-- `.github/README.md`, the team's MCP setup guide
+- `.github/COPILOT-SETUP.md`, the team's MCP setup guide (`.github/README.md` in the course)
 
 ## What's in this repo
 
@@ -50,7 +50,7 @@ GlobomanticsShipping.Tests/      the app's tests
 .github/
   mcp.json                       the team's MCP server configuration (added in the course)
   copilot-instructions.md        instructions Copilot follows in this repo
-  README.md                      the team's MCP setup guide (added in the course)
+  COPILOT-SETUP.md               the team's MCP setup guide (added in the course)
 globomantics-it/                 everything "IT" hands to developers
   database/                      the SQLite database template and its metadata
   nuget/                         the internal MCP server, packaged and ready to run
@@ -105,7 +105,7 @@ work shows up in `main`.
 | Clip | What to look at in this repo |
 |---|---|
 | Build a feature using MCP servers | The Delivery exceptions panel: `Pages/Shipments/Details.cshtml`, `Shipments/DeliveryException.cs`, `Shipments/DeliveryExceptionStore.cs`, and their tests |
-| Version the team's MCP configuration | `.github/mcp.json` (all three servers), `.github/copilot-instructions.md`, and `.github/README.md` |
+| Version the team's MCP configuration | `.github/mcp.json` (all three servers), `.github/copilot-instructions.md`, and `.github/COPILOT-SETUP.md` (`.github/README.md` in the course) |
 | Reproduce an existing MCP setup in a fresh environment | The same three files, as a brand new teammate gets them |
 
 These shipments in the sample data are good ones to look at in the Delivery exceptions panel:
