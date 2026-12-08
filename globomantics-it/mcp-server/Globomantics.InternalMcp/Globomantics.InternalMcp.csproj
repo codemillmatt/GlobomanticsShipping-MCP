@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>globomantics-internal</ToolCommandName>
+    <PackageId>Globomantics.InternalMcp</PackageId>
+    <Version>1.0.1</Version>
+    <Description>Globomantics internal MCP server. Serves the operations database description and the Globomantics Shipping business rules over stdio.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageReference Include="ModelContextProtocol" Version="2.3.1" />
+    <EmbeddedResource Include="../fixtures/database-schema.md" LogicalName="database-schema.md" />
+    <EmbeddedResource Include="../fixtures/business-rules.md" LogicalName="business-rules.md" />
+  </ItemGroup>
+</Project>

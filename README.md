@@ -1,5 +1,21 @@
 # Globomantics Shipping
 
+> **You're on the `course-start` branch.** This is the app as it looks at the start of the
+> Pluralsight course [Extending GitHub Copilot with MCP Servers](https://www.pluralsight.com/courses/extending-github-copilot-mcp-servers).
+> It has no `.github/mcp.json` and no Delivery exceptions panel yet. The `main` branch has the
+> finished app.
+>
+> The "files from IT" mentioned below are already in this repo, in
+> [`globomantics-it/`](globomantics-it/README.md):
+>
+> - **Database:** from the repo root, set `SOURCE_DIR="$PWD/globomantics-it/database"` in the setup commands below.
+> - **Internal MCP server:** from the repo root, run
+>   `dotnet nuget add source "$PWD/globomantics-it/nuget" --name globomantics-internal`
+>   so `dnx` can find `Globomantics.InternalMcp` when the course connects it.
+>
+> The [README on `main`](https://github.com/codemillmatt/GlobomanticsShipping-MCP#follow-along-with-the-course)
+> has the full setup, Windows commands and troubleshooting.
+
 Globomantics Shipping books parcels with Harbor Post, Greyvall Couriers, and Havsgren Lines
 and shows their progress.
 The app uses a SQLite operations database supplied by IT.
