@@ -201,6 +201,8 @@ so you never run it in a terminal yourself.
 In the course, the package comes from IT's private NuGet feed. Here you point NuGet at the
 `globomantics-it/nuget` folder instead. It's just a folder on your machine, so nothing gets uploaded
 and you don't need a NuGet server.
+To set up a separate folder feed for yourself or your team, see
+[Set up an internal NuGet feed](#set-up-an-internal-nuget-feed).
 
 Run this once, from the root of the repo:
 
@@ -278,3 +280,42 @@ Everything in this repo is here to back up the course. To see how it all fits to
 works the way it does, watch
 **[Extending GitHub Copilot with MCP Servers](https://www.pluralsight.com/courses/extending-github-copilot-mcp-servers)**
 on Pluralsight.
+
+## Set up an internal NuGet feed
+
+A folder can serve as an internal NuGet feed without running a NuGet server. For a team, use a
+shared folder that each developer can access. Give developers read access and restrict write access
+to the people who publish packages. A folder feed is not a hosted NuGet service.
+
+1. Create a feed folder and copy the package into it. For a local feed, run this from the root of
+   the repo on macOS or Linux:
+
+   ```bash
+   mkdir -p "$HOME/globomantics-nuget"
+   cp globomantics-it/nuget/Globomantics.InternalMcp.1.0.1.nupkg "$HOME/globomantics-nuget/"
+   ```
+
+   On Windows, run this in PowerShell from the root of the repo:
+
+   ```powershell
+   New-Item -ItemType Directory -Path "$HOME\globomantics-nuget" -Force | Out-Null
+   Copy-Item .\globomantics-it\nuget\Globomantics.InternalMcp.1.0.1.nupkg "$HOME\globomantics-nuget\"
+   ```
+
+   For a shared feed, copy the package into the shared folder instead.
+
+2. Each developer adds the feed as a NuGet source. For the local folder above, run:
+
+   ```bash
+   dotnet nuget add source "$HOME/globomantics-nuget" --name globomantics-feed
+   ```
+
+   In PowerShell, use `"$HOME\globomantics-nuget"` for the path. For a shared feed, replace the
+   path with the shared folder's path as seen from your machine. If `globomantics-feed` already
+   exists, remove it with `dotnet nuget remove source globomantics-feed` before adding it again.
+
+3. Run `dotnet nuget list source` and check that `globomantics-feed` points to your feed folder.
+   The [Copilot setup above](#connect-it-to-github-copilot) can now use the package from that feed.
+
+To publish a new version, copy its `.nupkg` file into the feed folder and update the version in
+`.github/mcp.json`. Use a new version number so `dnx` doesn't reuse its cached copy.
